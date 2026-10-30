@@ -33,6 +33,5 @@ struct WatchNotificationBody: View {
         }
         .padding(.horizontal, ICareSpacing.md)
         .padding(.vertical, ICareSpacing.sm)
-        .background(ICareColors.surface)
     }
 }
