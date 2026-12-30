@@ -631,6 +631,11 @@ final class AppState: ObservableObject {
         #if os(watchOS)
         return phoneNotificationsAuthorized
         #else
+        // A sync can go out at launch before the permission has been read. Repeat the last
+        // known answer until then, or the Watch is told notifications are off.
+        guard hasCheckedNotificationStatus else {
+            return syncManager.acceptedState?.notificationsAuthorized ?? false
+        }
         return notificationAuthorizationStatus.allowsReminders
         #endif
     }
