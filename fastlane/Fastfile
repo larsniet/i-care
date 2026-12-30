@@ -12,7 +12,7 @@ platform :ios do
 
     match(
       type: "appstore",
-      app_identifier: ["com.icareeye.app", "com.icareeye.app.watchkitapp"],
+      app_identifier: ["com.icareeye.app", "com.icareeye.app.watchkitapp", "com.icareeye.app.widget"],
       readonly: is_ci
     )
   end
@@ -31,7 +31,7 @@ platform :ios do
 
     match_params = {
       type: "appstore",
-      app_identifier: ["com.icareeye.app", "com.icareeye.app.watchkitapp"],
+      app_identifier: ["com.icareeye.app", "com.icareeye.app.watchkitapp", "com.icareeye.app.widget"],
       readonly: true
     }
     if keychain_name
@@ -58,6 +58,15 @@ platform :ios do
       bundle_identifier: "com.icareeye.app.watchkitapp"
     )
 
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      team_id: "3BGHPQ6C3H",
+      code_sign_identity: "Apple Distribution",
+      targets: ["iCareWidget"],
+      profile_name: "match AppStore com.icareeye.app.widget",
+      bundle_identifier: "com.icareeye.app.widget"
+    )
+
     version = ENV["APP_VERSION"] || "1.0.0"
     build_number = Time.now.strftime("%Y%m%d%H%M")
 
@@ -80,7 +89,8 @@ platform :ios do
       export_options: {
         provisioningProfiles: {
           "com.icareeye.app" => "match AppStore com.icareeye.app",
-          "com.icareeye.app.watchkitapp" => "match AppStore com.icareeye.app.watchkitapp"
+          "com.icareeye.app.watchkitapp" => "match AppStore com.icareeye.app.watchkitapp",
+          "com.icareeye.app.widget" => "match AppStore com.icareeye.app.widget"
         }
       }
     )

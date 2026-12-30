@@ -28,8 +28,9 @@ Each reminder should:
 - Respect weekdays-only settings.
 - When settings change, clear and recompute future reminder requests.
 - When reminders are paused, remove or withhold future requests according to the chosen pause model.
-- When a break completes, schedule the next eligible reminder.
+- When a break starts, schedule the reminders that follow it, so they still arrive if the app is closed or suspended before the break ends.
 - If the user ignores a reminder, continue normal cadence without repeated retries.
+- With "Quiet When Ignored" on (off by default), stop after two unanswered reminders in a row until iCare is opened or the next active day starts. iOS doesn't tell apps when the phone is locked, so this stands in for detecting that it was put down.
 
 ## Authorization Handling
 

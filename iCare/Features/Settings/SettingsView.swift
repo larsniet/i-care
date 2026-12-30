@@ -202,6 +202,22 @@ struct SettingsView: View {
                         .foregroundStyle(ICareColors.textPrimary)
                         .tint(ICareColors.brand)
                 }
+
+                rowDivider
+
+                settingsRow {
+                    Toggle(isOn: quietWhenIgnoredBinding) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Quiet When Ignored")
+                                .scaledFont(size: 15, weight: .medium)
+                                .foregroundStyle(ICareColors.textPrimary)
+                            Text(quietWhenIgnoredDescription)
+                                .scaledFont(size: 13)
+                                .foregroundStyle(ICareColors.textSecondary)
+                        }
+                    }
+                    .tint(ICareColors.brand)
+                }
             }
             .background(ICareColors.surfaceRaised)
             .clipShape(RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.lg))
@@ -410,6 +426,22 @@ struct SettingsView: View {
             set: { newValue in
                 var s = appState.settings
                 s.soundEnabled = newValue
+                appState.settings = s
+            }
+        )
+    }
+
+    private var quietWhenIgnoredDescription: String {
+        let base = "Put your phone down? Reminders stop after \(ReminderEngine.ignoredLimit) in a row go unanswered, until you open iCare"
+        return appState.settings.activeHoursEnabled ? base + " or your next active day starts." : base + "."
+    }
+
+    private var quietWhenIgnoredBinding: Binding<Bool> {
+        Binding(
+            get: { appState.settings.quietWhenIgnored },
+            set: { newValue in
+                var s = appState.settings
+                s.quietWhenIgnored = newValue
                 appState.settings = s
             }
         )

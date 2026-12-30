@@ -2,6 +2,8 @@ import Combine
 import Foundation
 #if os(watchOS)
 import WatchKit
+#else
+import WidgetKit
 #endif
 
 // MARK: - Supporting Types
@@ -77,6 +79,9 @@ final class AppState: ObservableObject {
     private var pendingSettingsCommitTask: Task<Void, Never>?
     private var breakDevice: DeviceType?
     private var dueRefreshTimer: Timer?
+    #if os(iOS)
+    private var lastWidgetSnapshot: WidgetSnapshot?
+    #endif
 
     // MARK: - Computed
 
@@ -187,6 +192,20 @@ final class AppState: ObservableObject {
         }
     }
 
+    #if os(iOS)
+    /// The widget's button can be tapped while the last break is still on record: one
+    /// running now is shown as is, one that ran out in the background is finished first.
+    func startBreakFromWidget() {
+        guard hasCompletedOnboarding else { return }
+        if let startedAt = breakStartedAt,
+           startedAt.addingTimeInterval(Double(settings.breakDurationSeconds)) <= Date() {
+            endBreak(type: .completed)
+        }
+        if breakStartedAt == nil { startBreak() }
+        pendingAction = .startBreak
+    }
+    #endif
+
     func endBreak(type: BreakCompletionType, device: DeviceType = .current) {
         guard let startedAt = breakStartedAt else { return }
         let breakEndedAt = startedAt.addingTimeInterval(Double(settings.breakDurationSeconds))
@@ -268,6 +287,17 @@ final class AppState: ObservableObject {
             self.recomputeDerivedFields(&state)
         }
     }
+
+    #if os(iOS)
+    /// Opening iCare after it went quiet means someone is back: start a new interval.
+    func resumeIfQuiet() {
+        guard isAwaitingBreakStart, let due = runtimeState.nextReminderAt,
+              ReminderEngine.isQuiet(at: Date(), due: due, settings: settingsWithFocusOverrides())
+        else { return }
+        notificationCoordinator.clearDeliveredReminders()
+        resetTimer()
+    }
+    #endif
 
     // MARK: - Queries / Refresh
 
@@ -411,9 +441,15 @@ final class AppState: ObservableObject {
             && notificationAuthorizationStatus.allowsReminders
         #endif
 
+        let reminders = upcomingReminders(for: state, settings: effectiveSettings)
+        if canScheduleLocally, !reminders.isEmpty {
+            notificationCoordinator.scheduleReminders(at: reminders, settings: effectiveSettings)
+        } else {
+            notificationCoordinator.cancelPendingReminders()
+        }
+
         switch state.phase {
         case .break:
-            notificationCoordinator.cancelPendingReminders()
             if let started = state.phaseStartedAt {
                 let elapsed = Date().timeIntervalSince(started)
                 let duration = Double(state.settings.breakDurationSeconds)
@@ -458,37 +494,17 @@ final class AppState: ObservableObject {
         case .awaitingBreak:
             breakStartedAt = nil
             notificationCoordinator.cancelBreakComplete()
-            // Keep the follow-up reminders an unanswered break would get anyway.
-            if canScheduleLocally, let due = state.nextReminderAt {
-                let dates = ReminderEngine.upcomingReminderDates(
-                    after: due,
-                    settings: effectiveSettings,
-                    limit: ReminderEngine.maxBatchSize
-                ).filter { $0.timeIntervalSinceNow > 0 }
-                notificationCoordinator.scheduleReminders(at: dates, settings: effectiveSettings)
-            } else {
-                notificationCoordinator.cancelPendingReminders()
-            }
         case .work:
             breakStartedAt = nil
             notificationCoordinator.cancelBreakComplete()
-            if canScheduleLocally, let next = state.nextReminderAt, next.timeIntervalSinceNow > 0 {
-                var dates = [next]
-                let rest = ReminderEngine.upcomingReminderDates(
-                    after: next,
-                    settings: effectiveSettings,
-                    limit: ReminderEngine.maxBatchSize - 1
-                )
-                dates.append(contentsOf: rest)
-                notificationCoordinator.scheduleReminders(at: dates, settings: effectiveSettings)
-            } else {
-                notificationCoordinator.cancelPendingReminders()
-            }
         case .idle:
             breakStartedAt = nil
             notificationCoordinator.cancelBreakComplete()
-            notificationCoordinator.cancelPendingReminders()
         }
+
+        #if os(iOS)
+        updateWidget(for: state, reminders: reminders, settings: effectiveSettings)
+        #endif
 
         #if os(watchOS)
         if let next = state.nextReminderAt, next.timeIntervalSinceNow > 10 {
@@ -496,6 +512,59 @@ final class AppState: ObservableObject {
         }
         #endif
     }
+
+    /// The reminders still to come in this state.
+    private func upcomingReminders(for state: SyncState, settings: ReminderSettings) -> [Date] {
+        switch state.phase {
+        case .idle:
+            return []
+        case .break:
+            // Scheduled as the break starts: if the phone is locked or iCare is left
+            // during it, nothing runs at its end to schedule what comes next.
+            guard let startedAt = state.phaseStartedAt else { return [] }
+            let endsAt = startedAt.addingTimeInterval(Double(state.settings.breakDurationSeconds))
+            guard let next = ReminderEngine.nextReminderDate(after: endsAt, settings: settings) else { return [] }
+            return ReminderEngine.deliveredReminderDates(from: next, settings: settings)
+                .filter { $0.timeIntervalSinceNow > 0 }
+        case .awaitingBreak:
+            // Keep the follow-up reminders an unanswered break would get anyway.
+            guard let due = state.nextReminderAt else { return [] }
+            return ReminderEngine.deliveredReminderDates(from: due, settings: settings)
+                .filter { $0.timeIntervalSinceNow > 0 }
+        case .work:
+            guard let next = state.nextReminderAt, next.timeIntervalSinceNow > 0 else { return [] }
+            return ReminderEngine.deliveredReminderDates(from: next, settings: settings)
+        }
+    }
+
+    #if os(iOS)
+    private func updateWidget(for state: SyncState, reminders: [Date], settings: ReminderSettings) {
+        let status: WidgetSnapshot.Status
+        if !hasCompletedOnboarding {
+            status = .needsSetup
+        } else {
+            switch currentStatus {
+            case .active: status = .active
+            case .paused: status = .paused
+            case .blocked: status = .blocked
+            case .inactive: status = .inactive
+            }
+        }
+
+        var times = reminders
+        if state.phase == .awaitingBreak, let due = state.nextReminderAt { times.insert(due, at: 0) }
+        let snapshot = WidgetSnapshot(
+            status: status,
+            reminders: times,
+            breakEndsAt: state.phase == .break ? state.phaseEndsAt : nil,
+            intervalMinutes: settings.reminderIntervalMinutes
+        )
+        guard snapshot != lastWidgetSnapshot else { return }
+        lastWidgetSnapshot = snapshot
+        snapshot.save()
+        WidgetCenter.shared.reloadTimelines(ofKind: WidgetSnapshot.widgetKind)
+    }
+    #endif
 
     // MARK: - Pipeline: Derive
 

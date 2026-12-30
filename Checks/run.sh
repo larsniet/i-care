@@ -8,6 +8,7 @@ swiftc -o "$out" \
     Shared/Models/ReminderSettings.swift \
     Shared/Models/DailySummary.swift \
     Shared/Models/BreakRecord.swift \
+    Shared/Models/WidgetSnapshot.swift \
     Shared/Services/ReminderEngine.swift \
     Shared/Services/CompletionTracker.swift \
     Checks/main.swift
