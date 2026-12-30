@@ -3,43 +3,31 @@ import UIKit
 
 struct FocusModeStep: View {
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Works with\nFocus modes")
-                    .font(.system(size: 32, weight: .bold))
-                    .foregroundStyle(ICareColors.textPrimary)
-                    .padding(.bottom, ICareSpacing.sm)
-
-                Text("Link iCare to Work, Study, or any Focus mode so reminders activate automatically.")
-                    .font(ICareTypography.body)
-                    .foregroundStyle(ICareColors.textSecondary)
-                    .padding(.bottom, ICareSpacing.xxl)
-
-                VStack(spacing: ICareSpacing.sm) {
-                    instructionCard(
-                        step: "1",
-                        title: "Open Focus settings",
-                        detail: "Settings → Focus → choose a mode"
-                    )
-                    instructionCard(
-                        step: "2",
-                        title: "Add a Focus Filter",
-                        detail: "Scroll down and tap \"Add Filter\", then select iCare"
-                    )
-                    instructionCard(
-                        step: "3",
-                        title: "Configure reminders",
-                        detail: "Choose whether to enable reminders and set a custom interval"
-                    )
-                }
-                .padding(.bottom, ICareSpacing.lg)
-
-                openSettingsCard
+        OnboardingStepLayout(
+            title: "Works with\nFocus modes",
+            message: "Link iCare to Work, Study, or any Focus mode so reminders activate automatically."
+        ) {
+            VStack(spacing: ICareSpacing.sm) {
+                instructionCard(
+                    step: "1",
+                    title: "Open Focus settings",
+                    detail: "Settings → Focus → choose a mode"
+                )
+                instructionCard(
+                    step: "2",
+                    title: "Add a Focus Filter",
+                    detail: "Scroll down and tap \"Add Filter\", then select iCare"
+                )
+                instructionCard(
+                    step: "3",
+                    title: "Configure reminders",
+                    detail: "Choose whether to enable reminders and set a custom interval"
+                )
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, ICareSpacing.lg)
+            .padding(.bottom, ICareSpacing.lg)
+
+            openSettingsCard
         }
-        .scrollBounceBehavior(.basedOnSize)
     }
 
     private func instructionCard(step: String, title: String, detail: String) -> some View {

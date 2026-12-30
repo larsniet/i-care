@@ -1,35 +1,28 @@
 import SwiftUI
 
 struct WelcomeStep: View {
+    @Environment(\.paneLayout) private var layout
     @State private var appeared = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Take care\nof your eyes")
-                    .font(.system(size: 32, weight: .bold))
-                    .foregroundStyle(ICareColors.textPrimary)
-                    .padding(.bottom, ICareSpacing.sm)
+        OnboardingStepLayout(
+            title: "Take care\nof your eyes",
+            message: "The 20-20-20 rule gives your eyes regular breaks from close-up screen focus.",
+            gap: ICareSpacing.xl
+        ) {
+            heroVisual
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, ICareSpacing.xl)
 
-                Text("The 20-20-20 rule gives your eyes regular breaks from close-up screen focus.")
-                    .font(ICareTypography.body)
-                    .foregroundStyle(ICareColors.textSecondary)
-                    .padding(.bottom, ICareSpacing.xl)
-
-                heroVisual
-                    .frame(maxWidth: .infinity)
-                    .padding(.bottom, ICareSpacing.xl)
-
-                ruleVisual
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, ICareSpacing.lg)
+            ruleVisual
         }
-        .scrollBounceBehavior(.basedOnSize)
         .onAppear { withAnimation(.easeOut(duration: 0.8)) { appeared = true } }
     }
 
     // MARK: - Hero
+
+    /// Smaller on short screens, so the three cards below it fit.
+    private var heroScale: CGFloat { layout.isShort ? 0.6 : 1 }
 
     private var heroVisual: some View {
         ZStack {
@@ -55,7 +48,8 @@ struct WelcomeStep: View {
                 .foregroundStyle(ICareColors.brand)
                 .symbolEffect(.pulse.byLayer, options: .repeating, value: appeared)
         }
-        .frame(height: 240)
+        .scaleEffect(heroScale)
+        .frame(height: 240 * heroScale)
     }
 
     // MARK: - Rule Cards

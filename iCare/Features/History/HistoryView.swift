@@ -3,6 +3,7 @@ import SwiftUI
 struct HistoryView: View {
     @EnvironmentObject private var appState: AppState
     @State private var todayRecords: [BreakRecord] = []
+    @State private var layout = PaneLayout()
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -12,20 +13,23 @@ struct HistoryView: View {
                 VStack(spacing: ICareSpacing.lg) {
                     pageHeader
                         .clearOfWindowControls()
-                    todayCard
-
-                    if todayRecords.isEmpty {
-                        emptyState
-                    } else {
-                        recordsList
+                    PaneStack {
+                        todayCard
+                    } trailing: {
+                        if todayRecords.isEmpty {
+                            emptyState
+                        } else {
+                            recordsList
+                        }
                     }
                 }
                 .padding(.horizontal, ICareSpacing.lg)
                 .padding(.top, ICareSpacing.base)
                 .padding(.bottom, ICareSpacing.xl)
-                .readableWidth()
+                .readableWidth(layout.isWide ? .infinity : 560)
             }
         }
+        .readsPaneLayout($layout)
         .onAppear { todayRecords = CompletionTracker.loadTodayRecords() }
         .onChange(of: appState.todaySummary) { _, _ in
             todayRecords = CompletionTracker.loadTodayRecords()

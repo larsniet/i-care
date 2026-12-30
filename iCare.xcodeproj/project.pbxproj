@@ -49,6 +49,7 @@
 		8630E599F17777C72D444F16 /* SyncState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E14B2986A4FD7F9FE77FA1 /* SyncState.swift */; };
 		89FCF0550BFC830F945AD9E9 /* CountdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35EB07F7E2505EB639F99D9B /* CountdownView.swift */; };
 		8E703B455B3B6E4FBD6C677E /* ICareColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E8BA8665DA578F54EC0C2A /* ICareColors.swift */; };
+		8F7D4F60BC207D0F72AB6CE7 /* PaneLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A29C1C936F4B15A34029DFB /* PaneLayout.swift */; };
 		986FA2324D68E862DAAD36A0 /* Communicator in Frameworks */ = {isa = PBXBuildFile; productRef = 79BB5AC6511FD4EFED8624E8 /* Communicator */; };
 		99F6C6303C1BA711E3208C7A /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F7407D49EA8F245F514655 /* WidgetSnapshot.swift */; };
 		9BD378C651977D7BD5D242AA /* ReminderEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667D9374A607D1642D0FEC14 /* ReminderEngine.swift */; };
@@ -146,6 +147,7 @@
 		628CC728193114C990C507AF /* ICareAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICareAnimation.swift; sourceTree = "<group>"; };
 		63A33D65E8394C14E383CC2C /* NotificationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationCoordinator.swift; sourceTree = "<group>"; };
 		667D9374A607D1642D0FEC14 /* ReminderEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderEngine.swift; sourceTree = "<group>"; };
+		6A29C1C936F4B15A34029DFB /* PaneLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaneLayout.swift; sourceTree = "<group>"; };
 		6A616E980CC699A986BF3C7E /* OnboardingComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingComponents.swift; sourceTree = "<group>"; };
 		76011611D99AD47F9A474500 /* ReminderRuntimeState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderRuntimeState.swift; sourceTree = "<group>"; };
 		78D943DE01A99B8F3B91ADA1 /* BreakRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakRecord.swift; sourceTree = "<group>"; };
@@ -237,6 +239,7 @@
 				AFEF476318E3787F7E8C7F20 /* App */,
 				5AC65E337802E41D44AF1400 /* Features */,
 				849A1C286688148A96E2BB9E /* Intents */,
+				BEF912FEF9828C70FED7F4A8 /* Layout */,
 			);
 			path = iCare;
 			sourceTree = "<group>";
@@ -400,6 +403,14 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		BEF912FEF9828C70FED7F4A8 /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				6A29C1C936F4B15A34029DFB /* PaneLayout.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
 		C782551BF85B23773966E2AD /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -439,7 +450,7 @@
 			path = History;
 			sourceTree = "<group>";
 		};
-		"TEMP_B9F3A034-41D2-4EC4-9916-D7015A14CDDB" /* Services */ = {
+		"TEMP_7C823246-E4E6-4818-B704-12BA65064EBF" /* Services */ = {
 			isa = PBXGroup;
 			children = (
 			);
@@ -636,6 +647,7 @@
 				03EABD71D0335BB56D8361E5 /* NotificationStep.swift in Sources */,
 				D1F5E50002282D85B13694A5 /* OnboardingComponents.swift in Sources */,
 				E0DF5A74F6B73ECFB5611E1A /* OnboardingFlow.swift in Sources */,
+				8F7D4F60BC207D0F72AB6CE7 /* PaneLayout.swift in Sources */,
 				377552FA243DD047372021B5 /* PrimaryButton.swift in Sources */,
 				DE710C738505B975A2935275 /* ProgressRing.swift in Sources */,
 				9BD378C651977D7BD5D242AA /* ReminderEngine.swift in Sources */,

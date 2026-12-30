@@ -16,113 +16,102 @@ struct ScheduleSetupStep: View {
     private let breakOptions = [10, 20, 30]
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Set your\nschedule")
-                    .font(.system(size: 32, weight: .bold))
-                    .foregroundStyle(ICareColors.textPrimary)
-                    .padding(.bottom, ICareSpacing.sm)
+        OnboardingStepLayout(
+            title: "Set your\nschedule",
+            message: "Customize how often you receive reminders to rest your eyes and maintain focus."
+        ) {
+            // MARK: - Durations
 
-                Text("Customize how often you receive reminders to rest your eyes and maintain focus.")
-                    .font(ICareTypography.body)
-                    .foregroundStyle(ICareColors.textSecondary)
-                    .padding(.bottom, ICareSpacing.xxl)
+            sectionLabel("DURATIONS")
 
-                // MARK: - Durations
-
-                sectionLabel("DURATIONS")
-
-                VStack(spacing: 0) {
-                    settingsRow(
-                        title: "Interval",
-                        subtitle: "Remind me every...",
-                        trailing: {
-                            Picker("", selection: intervalBinding) {
-                                ForEach(Set(intervalOptions + [selectedIntervalMinutes]).sorted(), id: \.self) { m in
-                                    Text("\(m)m").tag(m)
-                                }
+            VStack(spacing: 0) {
+                settingsRow(
+                    title: "Interval",
+                    subtitle: "Remind me every...",
+                    trailing: {
+                        Picker("", selection: intervalBinding) {
+                            ForEach(Set(intervalOptions + [selectedIntervalMinutes]).sorted(), id: \.self) { m in
+                                Text("\(m)m").tag(m)
                             }
-                            .pickerStyle(.menu)
-                            .tint(ICareColors.brand)
                         }
-                    )
-
-                    Divider()
-                        .padding(.leading, ICareSpacing.base)
-
-                    settingsRow(
-                        title: "Break Duration",
-                        subtitle: "Length of your rest",
-                        trailing: {
-                            Picker("", selection: breakBinding) {
-                                ForEach(Set(breakOptions + [selectedBreakDurationSeconds]).sorted(), id: \.self) { s in
-                                    Text("\(s)s").tag(s)
-                                }
-                            }
-                            .pickerStyle(.menu)
-                            .tint(ICareColors.brand)
-                        }
-                    )
-                }
-                .background(ICareColors.surfaceRaised)
-                .clipShape(RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.lg))
-                .padding(.bottom, ICareSpacing.lg)
-
-                // MARK: - Availability
-
-                sectionLabel("AVAILABILITY")
-
-                VStack(spacing: 0) {
-                    settingsRow(
-                        title: "Active Hours",
-                        subtitle: "Only notify during work",
-                        trailing: {
-                            Toggle("", isOn: activeHoursEnabled)
-                                .labelsHidden()
-                                .tint(ICareColors.brand)
-                        }
-                    )
-
-                    if activeHoursEnabled.wrappedValue {
-                        // Side by side, or stacked when large text doesn't fit.
-                        ViewThatFits(in: .horizontal) {
-                            HStack(spacing: ICareSpacing.sm) {
-                                timeBlock(label: "START", binding: startTimeBinding)
-                                Image(systemName: "arrow.right")
-                                    .scaledFont(size: 12, weight: .medium)
-                                    .foregroundStyle(ICareColors.textTertiary)
-                                timeBlock(label: "END", binding: endTimeBinding)
-                                Spacer(minLength: 0)
-                            }
-                            VStack(alignment: .leading, spacing: ICareSpacing.sm) {
-                                timeBlock(label: "START", binding: startTimeBinding)
-                                timeBlock(label: "END", binding: endTimeBinding)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .padding(.horizontal, ICareSpacing.base)
-                        .padding(.bottom, ICareSpacing.base)
+                        .pickerStyle(.menu)
+                        .tint(ICareColors.brand)
                     }
+                )
 
-                    Divider()
-                        .padding(.leading, ICareSpacing.base)
+                Divider()
+                    .padding(.leading, ICareSpacing.base)
 
-                    settingsRow(
-                        title: "Weekdays only",
-                        subtitle: "Mute on Saturday & Sunday",
-                        trailing: {
-                            Toggle("", isOn: weekdaysOnlyBinding)
-                                .labelsHidden()
-                                .tint(ICareColors.brand)
+                settingsRow(
+                    title: "Break Duration",
+                    subtitle: "Length of your rest",
+                    trailing: {
+                        Picker("", selection: breakBinding) {
+                            ForEach(Set(breakOptions + [selectedBreakDurationSeconds]).sorted(), id: \.self) { s in
+                                Text("\(s)s").tag(s)
+                            }
                         }
-                    )
-                }
-                .background(ICareColors.surfaceRaised)
-                .clipShape(RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.lg))
+                        .pickerStyle(.menu)
+                        .tint(ICareColors.brand)
+                    }
+                )
             }
-            .padding(.horizontal, ICareSpacing.lg)
+            .background(ICareColors.surfaceRaised)
+            .clipShape(RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.lg))
+            .padding(.bottom, ICareSpacing.lg)
+
+            // MARK: - Availability
+
+            sectionLabel("AVAILABILITY")
+
+            VStack(spacing: 0) {
+                settingsRow(
+                    title: "Active Hours",
+                    subtitle: "Only notify during work",
+                    trailing: {
+                        Toggle("", isOn: activeHoursEnabled)
+                            .labelsHidden()
+                            .tint(ICareColors.brand)
+                    }
+                )
+
+                if activeHoursEnabled.wrappedValue {
+                    // Side by side, or stacked when large text doesn't fit.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: ICareSpacing.sm) {
+                            timeBlock(label: "START", binding: startTimeBinding)
+                            Image(systemName: "arrow.right")
+                                .scaledFont(size: 12, weight: .medium)
+                                .foregroundStyle(ICareColors.textTertiary)
+                            timeBlock(label: "END", binding: endTimeBinding)
+                            Spacer(minLength: 0)
+                        }
+                        VStack(alignment: .leading, spacing: ICareSpacing.sm) {
+                            timeBlock(label: "START", binding: startTimeBinding)
+                            timeBlock(label: "END", binding: endTimeBinding)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .padding(.horizontal, ICareSpacing.base)
+                    .padding(.bottom, ICareSpacing.base)
+                }
+
+                Divider()
+                    .padding(.leading, ICareSpacing.base)
+
+                settingsRow(
+                    title: "Weekdays only",
+                    subtitle: "Mute on Saturday & Sunday",
+                    trailing: {
+                        Toggle("", isOn: weekdaysOnlyBinding)
+                            .labelsHidden()
+                            .tint(ICareColors.brand)
+                    }
+                )
+            }
+            .background(ICareColors.surfaceRaised)
+            .clipShape(RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.lg))
         }
-        .scrollBounceBehavior(.basedOnSize)
         .onAppear { syncLocalSelectionsFromSettings() }
         .onChange(of: appState.settings) { _, _ in
             syncLocalSelectionsFromSettings()
