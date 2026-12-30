@@ -5,6 +5,7 @@ struct HomeView: View {
     @State private var selectedTab = 0
     @State private var showCountdown = false
     @State private var bottomStackHeight: CGFloat = 180
+    @State private var layout = PaneLayout()
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -55,15 +56,58 @@ struct HomeView: View {
         ZStack(alignment: .top) {
             homeBackground
 
-            VStack(spacing: 0) {
-                homeHeader
-                    .clearOfWindowControls()
-                    .padding(.horizontal, ICareSpacing.lg)
-                    .padding(.top, ICareSpacing.base)
-
-                focusDashboard
+            if layout.isWide {
+                wideDashboard
+                paddedHeader
+            } else {
+                VStack(spacing: 0) {
+                    paddedHeader
+                    focusDashboard
+                }
+                .readableWidth()
             }
-            .readableWidth()
+        }
+        .readsPaneLayout($layout)
+    }
+
+    private var paddedHeader: some View {
+        homeHeader
+            .clearOfWindowControls()
+            .padding(.horizontal, ICareSpacing.lg)
+            .padding(.top, ICareSpacing.base)
+    }
+
+    /// The ring on one side of the middle, the card and buttons on the other.
+    private var wideDashboard: some View {
+        GeometryReader { geo in
+            // On short screens it shrinks enough to stay clear of the logo.
+            let ringScale = min(1, max(0.3, (min(geo.size.height, layout.leadingWidth) - 2 * ICareSpacing.xxl) / ringSize))
+
+            HStack(spacing: 0) {
+                ringView
+                    .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    .frame(width: ringSize, height: ringSize)
+                    .scaleEffect(ringScale)
+                    .frame(width: layout.leadingWidth, height: geo.size.height)
+
+                controls
+                    .frame(maxWidth: 460)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .animation(.easeInOut(duration: 0.35), value: appState.currentStatus)
+        }
+    }
+
+    private var controls: some View {
+        VStack(spacing: ICareSpacing.base) {
+            if appState.currentStatus == .active || appState.currentStatus == .paused {
+                breaksCard
+                    .padding(.horizontal, ICareSpacing.lg)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+            }
+
+            bottomButtons
+                .padding(.horizontal, ICareSpacing.lg)
         }
     }
 
@@ -71,7 +115,9 @@ struct HomeView: View {
         GeometryReader { geo in
             // Center the ring in the space above the card and buttons, and shrink it
             // when that space is short (small iPad windows, landscape).
-            let ringArea = max(0, geo.size.height - bottomStackHeight)
+            // Half open, it stays above the fold.
+            let spaceAboveFold = layout.isHalfOpen ? layout.center.y - geo.frame(in: .global).minY : .infinity
+            let ringArea = max(0, min(geo.size.height - bottomStackHeight, spaceAboveFold))
             let ringScale = min(1, max(0.3, (ringArea - ICareSpacing.lg) / ringSize))
 
             ZStack(alignment: .top) {
@@ -82,19 +128,10 @@ struct HomeView: View {
                     .scaleEffect(ringScale)
                     .position(x: geo.size.width / 2, y: ringArea / 2)
 
-                VStack(spacing: ICareSpacing.base) {
-                    if appState.currentStatus == .active || appState.currentStatus == .paused {
-                        breaksCard
-                            .padding(.horizontal, ICareSpacing.lg)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
-
-                    bottomButtons
-                        .padding(.horizontal, ICareSpacing.lg)
-                }
-                .padding(.bottom, ICareSpacing.base)
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bottomStackHeight = $0 }
-                .frame(maxHeight: .infinity, alignment: .bottom)
+                controls
+                    .padding(.bottom, ICareSpacing.base)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bottomStackHeight = $0 }
+                    .frame(maxHeight: .infinity, alignment: .bottom)
             }
             .animation(.easeInOut(duration: 0.35), value: appState.currentStatus)
         }

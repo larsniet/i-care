@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedIntervalMinutes = 20
     @State private var selectedBreakDurationSeconds = 20
+    @State private var layout = PaneLayout()
 
     private let intervalOptions = [15, 20, 30, 45]
     private let breakDurationOptions = [10, 20, 30]
@@ -19,17 +20,21 @@ struct SettingsView: View {
                 VStack(spacing: ICareSpacing.lg) {
                     pageHeader
                         .clearOfWindowControls()
-                    scheduleSection
-                    activeHoursSection
-                    notificationsSection
-                    statusSection
+                    PaneStack {
+                        scheduleSection
+                        activeHoursSection
+                    } trailing: {
+                        notificationsSection
+                        statusSection
+                    }
                 }
                 .padding(.horizontal, ICareSpacing.lg)
                 .padding(.top, ICareSpacing.base)
                 .padding(.bottom, ICareSpacing.xl)
-                .readableWidth()
+                .readableWidth(layout.isWide ? .infinity : 560)
             }
         }
+        .readsPaneLayout($layout)
         .onAppear { syncLocalSelectionsFromSettings() }
         .onChange(of: appState.settings) { _, _ in
             syncLocalSelectionsFromSettings()
@@ -89,7 +94,7 @@ struct SettingsView: View {
                         Text("Interval")
                             .scaledFont(size: 15, weight: .medium)
                             .foregroundStyle(ICareColors.textPrimary)
-                        Spacer()
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                         Picker("", selection: intervalMinutesBinding) {
                             ForEach(Set(intervalOptions + [selectedIntervalMinutes]).sorted(), id: \.self) { minutes in
                                 Text("\(minutes) min").tag(minutes)
@@ -107,7 +112,7 @@ struct SettingsView: View {
                         Text("Break Duration")
                             .scaledFont(size: 15, weight: .medium)
                             .foregroundStyle(ICareColors.textPrimary)
-                        Spacer()
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                         Picker("", selection: breakDurationSecondsBinding) {
                             ForEach(Set(breakDurationOptions + [selectedBreakDurationSeconds]).sorted(), id: \.self) { seconds in
                                 Text("\(seconds) sec").tag(seconds)
@@ -316,6 +321,7 @@ struct SettingsView: View {
 
     private func settingsRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         content()
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, ICareSpacing.base)
             .padding(.vertical, ICareSpacing.md)
     }

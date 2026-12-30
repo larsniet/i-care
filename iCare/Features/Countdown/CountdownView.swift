@@ -12,6 +12,7 @@ struct CountdownView: View {
     @State private var breakStart: Date?
     @State private var endDate: Date?
     @State private var duration: Int = 20
+    @State private var layout = PaneLayout()
 
     private let notificationHaptic = UINotificationFeedbackGenerator()
     private let impactHaptic = UIImpactFeedbackGenerator(style: .medium)
@@ -36,6 +37,7 @@ struct CountdownView: View {
                 }
             }
         }
+        .readsPaneLayout($layout)
         .onAppear {
             guard !didStart else { return }
             didStart = true
@@ -91,44 +93,94 @@ struct CountdownView: View {
         isComplete = false
     }
 
+    @ViewBuilder
     private func countdownContent(remaining: Int, progress: Double) -> some View {
-        VStack(spacing: 0) {
-            Spacer()
+        if layout.isHalfOpen && layout.isWide {
+            // Held like a book: a page each side of the fold.
+            HStack(spacing: 0) {
+                countdownRing(remaining: remaining, progress: progress)
+                    .frame(width: layout.leadingWidth)
 
-            VStack(spacing: ICareSpacing.lg) {
-                ZStack {
-                    ProgressRing(
-                        progress: progress,
-                        size: 200,
-                        trackWidth: 2,
-                        fillWidth: 3,
-                        trackColor: ICareColors.ringTrack,
-                        fillColor: ICareColors.brand
-                    )
+                instruction
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .overlay(alignment: .bottom) { dismissButton }
+            }
+        } else if layout.isHalfOpen {
+            // Standing like a laptop: everything to look at is on the upper half.
+            VStack(spacing: 0) {
+                VStack(spacing: ICareSpacing.lg) {
+                    countdownRing(remaining: remaining, progress: progress)
+                    instruction
+                }
+                .frame(height: layout.topHeight)
 
-                    Text("\(remaining)")
-                        .font(ICareTypography.displayLarge)
-                        .monospacedDigit()
-                        .foregroundStyle(ICareColors.textPrimary)
+                Spacer()
+                dismissButton
+            }
+        } else {
+            VStack(spacing: 0) {
+                Spacer()
+
+                VStack(spacing: ICareSpacing.lg) {
+                    countdownRing(remaining: remaining, progress: progress)
+                    instruction
                 }
 
-                Text("Look at something in the distance")
-                    .font(ICareTypography.body)
-                    .foregroundStyle(ICareColors.textSecondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, ICareSpacing.xl)
+                Spacer()
+                dismissButton
             }
-
-            Spacer()
-
-            SecondaryButton(title: "Dismiss") {
-                finishBreak(type: .skipped)
-            }
-            .padding(.bottom, ICareSpacing.xl)
         }
     }
 
+    private func countdownRing(remaining: Int, progress: Double) -> some View {
+        ZStack {
+            ProgressRing(
+                progress: progress,
+                size: 200,
+                trackWidth: 2,
+                fillWidth: 3,
+                trackColor: ICareColors.ringTrack,
+                fillColor: ICareColors.brand
+            )
+
+            Text("\(remaining)")
+                .font(ICareTypography.displayLarge)
+                .monospacedDigit()
+                .foregroundStyle(ICareColors.textPrimary)
+        }
+    }
+
+    private var instruction: some View {
+        Text("Look at something in the distance")
+            .font(ICareTypography.body)
+            .foregroundStyle(ICareColors.textSecondary)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, ICareSpacing.xl)
+    }
+
+    private var dismissButton: some View {
+        SecondaryButton(title: "Dismiss") {
+            finishBreak(type: .skipped)
+        }
+        .padding(.bottom, ICareSpacing.xl)
+    }
+
+    /// Half open, the checkmark takes the ring's place beside or above the fold.
+    @ViewBuilder
     private var completedContent: some View {
+        if layout.isHalfOpen {
+            completedMessage
+                .frame(
+                    width: layout.isWide ? layout.leadingWidth : nil,
+                    height: layout.isWide ? nil : layout.topHeight
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: layout.isWide ? .leading : .top)
+        } else {
+            completedMessage
+        }
+    }
+
+    private var completedMessage: some View {
         VStack(spacing: 0) {
             Spacer()
 

@@ -5,6 +5,7 @@ struct OnboardingFlow: View {
     @State private var currentStep = 0
     @State private var goingForward = true
     @GestureState private var dragOffset: CGFloat = 0
+    @State private var layout = PaneLayout()
 
     private let totalSteps = 4
     private var displayStep: Int { currentStep + 1 }
@@ -67,10 +68,12 @@ struct OnboardingFlow: View {
 
                 // MARK: - Buttons
                 buttonArea
+                    .padding(.leading, layout.isWide ? layout.leadingWidth : 0)
             }
-            .readableWidth()
+            .readableWidth(layout.isWide ? .infinity : 560)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .readsPaneLayout($layout)
     }
 
     // MARK: - Button Area
