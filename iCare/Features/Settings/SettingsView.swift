@@ -147,7 +147,7 @@ struct SettingsView: View {
 
                     settingsRow {
                         DatePicker(
-                            "Start",
+                            String(localized: "hours.start", defaultValue: "Start", comment: "Start of the active hours"),
                             selection: activeStartTimeBinding,
                             displayedComponents: .hourAndMinute
                         )
@@ -160,7 +160,7 @@ struct SettingsView: View {
 
                     settingsRow {
                         DatePicker(
-                            "End",
+                            String(localized: "hours.end", defaultValue: "End", comment: "End of the active hours"),
                             selection: activeEndTimeBinding,
                             displayedComponents: .hourAndMinute
                         )
@@ -289,7 +289,7 @@ struct SettingsView: View {
                                     .scaledFont(size: 15, weight: .semibold)
                                     .foregroundStyle(ICareColors.brand)
                                 Spacer()
-                                Image(systemName: "arrow.up.right")
+                                Image(systemName: "arrow.up.forward")
                                     .scaledFont(size: 13, weight: .semibold)
                                     .foregroundStyle(ICareColors.brand)
                             }
@@ -311,11 +311,11 @@ struct SettingsView: View {
             : AnyLayout(HStackLayout())
     }
 
-    private func sectionLabel(_ text: String) -> some View {
+    private func sectionLabel(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .scaledFont(size: 11, weight: .semibold)
             .foregroundStyle(ICareColors.textTertiary)
-            .tracking(1.5)
+            .tracking(ICareTypography.letterSpacing(1.5))
             .padding(.leading, ICareSpacing.xs)
     }
 
@@ -438,8 +438,10 @@ struct SettingsView: View {
     }
 
     private var quietWhenIgnoredDescription: String {
-        let base = "Put your phone down? Reminders stop after \(ReminderEngine.ignoredLimit) in a row go unanswered, until you open iCare"
-        return appState.settings.activeHoursEnabled ? base + " or your next active day starts." : base + "."
+        let limit = ReminderEngine.ignoredLimit
+        return appState.settings.activeHoursEnabled
+            ? String(localized: "Put your phone down? Reminders stop after \(limit) in a row go unanswered, until you open iCare or your next active day starts.")
+            : String(localized: "Put your phone down? Reminders stop after \(limit) in a row go unanswered, until you open iCare.")
     }
 
     private var quietWhenIgnoredBinding: Binding<Bool> {
@@ -502,10 +504,10 @@ struct SettingsView: View {
 
     private var notificationStatusDescription: String {
         switch appState.notificationAuthorizationStatus {
-        case .authorized: "Allowed — reminders can be delivered."
-        case .denied: "Blocked in system settings."
-        case .notDetermined: "Not requested yet."
-        case .provisional: "Quiet delivery — limited alerts."
+        case .authorized: String(localized: "Allowed — reminders can be delivered.")
+        case .denied: String(localized: "Blocked in system settings.")
+        case .notDetermined: String(localized: "Not requested yet.")
+        case .provisional: String(localized: "Quiet delivery — limited alerts.")
         }
     }
 }

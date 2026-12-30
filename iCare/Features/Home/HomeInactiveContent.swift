@@ -21,7 +21,7 @@ struct HomeInactiveRing: View {
                 Text("INACTIVE")
                     .scaledFont(size: 11, weight: .semibold)
                     .foregroundStyle(ICareColors.textTertiary)
-                    .tracking(1.5)
+                    .tracking(ICareTypography.letterSpacing(1.5))
 
                 Image(systemName: "moon.zzz")
                     .font(.system(size: 48, weight: .ultraLight))
@@ -31,6 +31,7 @@ struct HomeInactiveRing: View {
                     .scaledFont(size: 15, weight: .regular)
                     .foregroundStyle(ICareColors.textSecondary)
             }
+            .insideRing(ringSize)
         }
     }
 }
@@ -59,7 +60,7 @@ struct HomeInactiveButtons: View {
             HStack(spacing: ICareSpacing.sm) {
                 Image(systemName: "play.fill")
                     .scaledFont(size: 12)
-                Text("Turn On Reminders")
+                Text("Turn On Reminders").fitsOneLine()
             }
             .scaledFont(size: 16, weight: .semibold)
             .foregroundStyle(ICareColors.onBrand)

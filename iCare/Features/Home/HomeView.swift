@@ -171,14 +171,13 @@ struct HomeView: View {
     private var breaksCard: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(appState.todaySummary.completedBreakCount == 1
-                     ? "1 break" : "\(appState.todaySummary.completedBreakCount) breaks")
+                Text("\(appState.todaySummary.completedBreakCount) breaks")
                     .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(ICareColors.textPrimary)
                 Text("COMPLETED TODAY")
                     .scaledFont(size: 11, weight: .semibold)
                     .foregroundStyle(ICareColors.textTertiary)
-                    .tracking(1)
+                    .tracking(ICareTypography.letterSpacing(1))
             }
             Spacer()
             Image(systemName: "checkmark.circle.fill")

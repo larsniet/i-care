@@ -1,0 +1,6 @@
+iCare teď mluví česky a dalšími 33 jazyky – na iPhonu, iPadu, Apple Watch i ve widgetu.
+
+• Nové widgety na plochu a zamčenou obrazovku: podívejte se na další přestávku a začněte ji klepnutím
+• Připraveno pro iPhone Duo, se dvěma sloupci na šířku i na iPhonu a iPadu
+• Nové nastavení „Ticho při nečinnosti“: připomínky přestanou, když na dvě nezareagujete
+• Opraveno: připomínky přestaly po opuštění aplikace během přestávky a Apple Watch mylně hlásily vypnutá oznámení

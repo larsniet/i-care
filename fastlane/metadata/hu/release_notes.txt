@@ -1,0 +1,6 @@
+Az iCare mostantól magyarul és további 33 nyelven beszél iPhone-on, iPaden, Apple Watchon és a widgetben.
+
+• Új widgetek a Főképernyőre és a zárolási képernyőre: lásd a következő szünetet, és indítsd el egy koppintással
+• iPhone Duóra készült, fekvő tájolásban két oszloppal iPhone-on és iPaden is
+• Új beállítás: „Csend, ha nem reagálsz” – az emlékeztetők leállnak, ha kettőre nem reagálsz
+• Javítva: az emlékeztetők leálltak, ha szünet közben kiléptél az appból, és az Apple Watch tévesen kikapcsolt értesítéseket jelzett

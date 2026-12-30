@@ -1,0 +1,6 @@
+O iCare fala agora português e mais 33 idiomas, no iPhone, iPad, Apple Watch e no widget.
+
+• Novos widgets para o ecrã principal e o ecrã bloqueado: veja a próxima pausa e inicie-a com um toque
+• Feito para o iPhone Duo, com duas colunas na horizontal também no iPhone e iPad
+• Nova definição "Silenciar se ignorados": os lembretes param depois de dois sem resposta
+• Corrigido: os lembretes paravam ao sair da app durante uma pausa, e o Apple Watch indicava por engano que as notificações estavam desativadas

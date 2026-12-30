@@ -1,0 +1,6 @@
+iCare kini tersedia dalam bahasa Melayu dan 33 bahasa lain, pada iPhone, iPad, Apple Watch dan widget.
+
+• Widget baharu untuk Skrin Utama dan Skrin Kunci: lihat rehat seterusnya dan mulakan dengan satu ketikan
+• Dibuat untuk iPhone Duo, dengan dua lajur dalam mod landskap juga pada iPhone dan iPad
+• Seting baharu "Senyap Jika Diabaikan": peringatan berhenti selepas dua tidak dijawab
+• Dibaiki: peringatan terhenti selepas keluar daripada app semasa rehat, dan Apple Watch tersilap menyatakan pemberitahuan dimatikan

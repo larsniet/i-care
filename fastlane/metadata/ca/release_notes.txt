@@ -1,0 +1,6 @@
+iCare ja parla català i 33 idiomes més, a l’iPhone, l’iPad, l’Apple Watch i al widget.
+
+• Nous widgets per a la pantalla d’inici i la pantalla bloquejada: consulta el pròxim descans i inicia’l amb un toc
+• Fet per a l’iPhone Duo, amb dues columnes en horitzontal també a l’iPhone i l’iPad
+• Nou ajust «Silencia si els ignoro»: els recordatoris s’aturen quan dos queden sense resposta
+• Corregit: els recordatoris s’aturaven en sortir de l’app durant un descans, i l’Apple Watch deia per error que les notificacions estaven desactivades

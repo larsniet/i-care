@@ -56,13 +56,13 @@ struct WelcomeStep: View {
 
     private var ruleVisual: some View {
         HStack(spacing: ICareSpacing.md) {
-            ruleCard(value: "20", unit: "mins", label: "Every", icon: "timer")
-            ruleCard(value: "20", unit: "ft", label: "Look", icon: "eye.trianglebadge.exclamationmark")
-            ruleCard(value: "20", unit: "sec", label: "For", icon: "hourglass")
+            ruleCard(value: "rule.20", unit: "mins", label: "Every", icon: "timer")
+            ruleCard(value: "rule.distance.value", unit: "ft", label: "Look", icon: "eye.trianglebadge.exclamationmark")
+            ruleCard(value: "rule.20", unit: "sec", label: "For", icon: "hourglass")
         }
     }
 
-    private func ruleCard(value: String, unit: String, label: String, icon: String) -> some View {
+    private func ruleCard(value: LocalizedStringKey, unit: LocalizedStringKey, label: LocalizedStringKey, icon: String) -> some View {
         VStack(spacing: ICareSpacing.sm) {
             Image(systemName: icon)
                 .scaledFont(size: 16)
@@ -71,7 +71,7 @@ struct WelcomeStep: View {
             Text(label)
                 .scaledFont(size: 10, weight: .semibold)
                 .foregroundStyle(ICareColors.textTertiary)
-                .tracking(1)
+                .tracking(ICareTypography.letterSpacing(1))
                 .textCase(.uppercase)
 
             HStack(alignment: .lastTextBaseline, spacing: 2) {

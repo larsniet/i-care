@@ -17,11 +17,11 @@ struct ICareRemindersFocusFilter: SetFocusFilterIntent {
     var displayRepresentation: DisplayRepresentation {
         if enableReminders {
             if let interval = intervalMinutes {
-                return DisplayRepresentation(stringLiteral: "Reminders every \(interval) min")
+                return DisplayRepresentation(title: "Reminders every \(interval) min")
             }
-            return DisplayRepresentation(stringLiteral: "Reminders enabled")
+            return DisplayRepresentation(title: "Reminders enabled")
         }
-        return DisplayRepresentation(stringLiteral: "Reminders paused")
+        return DisplayRepresentation(title: "Reminders paused")
     }
 
     var filterState: FocusFilterState {

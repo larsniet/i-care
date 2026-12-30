@@ -19,8 +19,8 @@ var onboardingBackground: some View {
 /// A setup step: its title above the content, or beside it when there's room.
 struct OnboardingStepLayout<Content: View>: View {
     @Environment(\.paneLayout) private var layout
-    let title: String
-    let message: String
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey
     var gap: CGFloat = ICareSpacing.xxl
     @ViewBuilder let content: Content
 

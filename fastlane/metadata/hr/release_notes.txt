@@ -1,0 +1,6 @@
+iCare sada govori hrvatski i još 33 jezika, na iPhoneu, iPadu, Apple Watchu i u widgetu.
+
+• Novi widgeti za početni i zaključani zaslon: pogledaj sljedeći odmor i započni ga jednim dodirom
+• Prilagođeno za iPhone Duo, s dva stupca u vodoravnom položaju i na iPhoneu i iPadu
+• Nova postavka „Tišina kad nema odgovora”: podsjetnici prestaju nakon dva bez odgovora
+• Ispravljeno: podsjetnici su prestajali nakon izlaska iz aplikacije tijekom odmora, a Apple Watch je pogrešno javljao da su obavijesti isključene

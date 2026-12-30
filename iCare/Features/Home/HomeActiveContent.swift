@@ -39,7 +39,7 @@ struct HomeActiveRing: View {
                     Text(statusLabel)
                         .scaledFont(size: 11, weight: .semibold)
                         .foregroundStyle(ICareColors.textTertiary)
-                        .tracking(1.5)
+                        .tracking(ICareTypography.letterSpacing(1.5))
 
                     Text(countdownString(seconds: remaining))
                         .font(.system(size: 52, weight: .light, design: .rounded))
@@ -50,6 +50,7 @@ struct HomeActiveRing: View {
                         .scaledFont(size: 15, weight: .regular)
                         .foregroundStyle(ICareColors.textSecondary)
                 }
+                .insideRing(ringSize)
             }
         }
     }
@@ -69,7 +70,7 @@ struct HomeActiveRing: View {
                 Text("DONE FOR TODAY")
                     .scaledFont(size: 11, weight: .semibold)
                     .foregroundStyle(ICareColors.brand)
-                    .tracking(1.5)
+                    .tracking(ICareTypography.letterSpacing(1.5))
 
                 Image(systemName: "checkmark")
                     .font(.system(size: 44, weight: .light))
@@ -79,6 +80,7 @@ struct HomeActiveRing: View {
                     .scaledFont(size: 15, weight: .regular)
                     .foregroundStyle(ICareColors.textSecondary)
             }
+            .insideRing(ringSize)
         }
     }
 
@@ -86,20 +88,20 @@ struct HomeActiveRing: View {
 
     private var statusLabel: String {
         if appState.isAwaitingBreakStart {
-            return "BREAK DUE"
+            return String(localized: "BREAK DUE")
         }
-        return appState.focusFilterState.overrideActive ? "FOCUS MODE ACTIVE" : "REMINDERS ACTIVE"
+        return appState.focusFilterState.overrideActive
+            ? String(localized: "FOCUS MODE ACTIVE") : String(localized: "REMINDERS ACTIVE")
     }
 
     private var resumesLabel: String {
         guard let next = appState.runtimeState.nextReminderAt else { return "" }
-        let formatter = DateFormatter()
         if Calendar.current.isDateInTomorrow(next) {
-            formatter.dateFormat = "H:mm"
-            return "Resumes tomorrow at \(formatter.string(from: next))"
+            let time = next.formatted(date: .omitted, time: .shortened)
+            return String(localized: "Resumes tomorrow at \(time)", comment: "A time")
         }
-        formatter.dateFormat = "EEEE 'at' H:mm"
-        return "Resumes \(formatter.string(from: next))"
+        let day = next.formatted(.dateTime.weekday(.wide).hour().minute())
+        return String(localized: "Resumes \(day)", comment: "A weekday and time")
     }
 
     // MARK: - Time Helpers
@@ -111,11 +113,10 @@ struct HomeActiveRing: View {
     }
 
     private func nextBreakLabel(at date: Date) -> String {
-        guard let next = appState.runtimeState.nextReminderAt else { return "Scheduling..." }
-        if next.timeIntervalSince(date) <= 0 { return "Waiting for your input" }
-        let formatter = DateFormatter()
-        formatter.dateFormat = "H:mm"
-        return "Next break at \(formatter.string(from: next))"
+        guard let next = appState.runtimeState.nextReminderAt else { return String(localized: "Scheduling...") }
+        if next.timeIntervalSince(date) <= 0 { return String(localized: "Waiting for your input") }
+        let time = next.formatted(date: .omitted, time: .shortened)
+        return String(localized: "Next break at \(time)", comment: "A time")
     }
 
     private func secondsRemaining(at date: Date) -> Int {
@@ -153,7 +154,7 @@ struct HomeActiveButtons: View {
                     HStack(spacing: ICareSpacing.sm) {
                         Image(systemName: "eye")
                             .scaledFont(size: 14, weight: .medium)
-                        Text("Start Break")
+                        Text("Start Break").fitsOneLine()
                     }
                     .scaledFont(size: 16, weight: .semibold)
                     .foregroundStyle(ICareColors.onBrand)
@@ -168,7 +169,7 @@ struct HomeActiveButtons: View {
                     HStack(spacing: ICareSpacing.sm) {
                         Image(systemName: "eye")
                             .scaledFont(size: 14, weight: .medium)
-                        Text("Start Break")
+                        Text("Start Break").fitsOneLine()
                     }
                     .scaledFont(size: 16, weight: .semibold)
                     .foregroundStyle(ICareColors.onBrand)
@@ -193,7 +194,7 @@ struct HomeActiveButtons: View {
                         HStack(spacing: ICareSpacing.xs) {
                             Image(systemName: appState.isAwaitingBreakStart ? "xmark" : "arrow.counterclockwise")
                                 .scaledFont(size: 13, weight: .medium)
-                            Text(appState.isAwaitingBreakStart ? "Dismiss" : "Reset")
+                            Text(appState.isAwaitingBreakStart ? "Dismiss" : "Reset").fitsOneLine()
                         }
                         .scaledFont(size: 15, weight: .medium)
                         .foregroundStyle(ICareColors.textSecondary)
@@ -210,7 +211,7 @@ struct HomeActiveButtons: View {
                     HStack(spacing: ICareSpacing.xs) {
                         Image(systemName: "pause.fill")
                             .scaledFont(size: 11)
-                        Text("Pause")
+                        Text("Pause").fitsOneLine()
                     }
                     .scaledFont(size: 15, weight: .medium)
                     .foregroundStyle(ICareColors.textSecondary)

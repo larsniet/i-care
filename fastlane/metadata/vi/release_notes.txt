@@ -1,0 +1,6 @@
+iCare nay có tiếng Việt và 33 ngôn ngữ khác, trên iPhone, iPad, Apple Watch và trong tiện ích.
+
+• Tiện ích mới cho Màn hình chính và Màn hình khóa: xem lần nghỉ tiếp theo và bắt đầu bằng một chạm
+• Dành cho iPhone Duo, với bố cục hai cột khi xoay ngang trên cả iPhone và iPad
+• Cài đặt mới “Ngừng nhắc khi không phản hồi”: lời nhắc dừng sau hai lần không được phản hồi
+• Đã sửa: lời nhắc bị dừng khi rời ứng dụng trong lúc nghỉ, và Apple Watch báo nhầm rằng thông báo đang tắt

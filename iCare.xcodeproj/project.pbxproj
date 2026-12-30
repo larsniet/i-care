@@ -41,6 +41,7 @@
 		6DC29312B491106E73C4D3DC /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFD686EE6652D174FEA2C26 /* ProgressRing.swift */; };
 		71A5CDDBCC593326591B2CAA /* iCareWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9B566CD4E95DB27F6B30D399 /* iCareWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		79D5372621257B750CC2AB82 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F7407D49EA8F245F514655 /* WidgetSnapshot.swift */; };
+		7F3C900B89C51113A5D99EB6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8F0A6674FC5ACD432700479B /* Localizable.xcstrings */; };
 		8226DE7CB5AA10E79F6912E5 /* BreakRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D943DE01A99B8F3B91ADA1 /* BreakRecord.swift */; };
 		829FFB43CE2DB0305865220E /* FocusModeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29BF9C32032E81B9812F4B93 /* FocusModeStep.swift */; };
 		83A88233E1FFB4BCBC005D76 /* ReminderEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667D9374A607D1642D0FEC14 /* ReminderEngine.swift */; };
@@ -60,8 +61,10 @@
 		AC15CEA72AE608C205023B7A /* iCareWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = D059A8DECF7F44B726BD8053 /* iCareWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AE81F62DAED24F9CE7D74F89 /* NextBreakWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A772E5832F4CC74D128E1D54 /* NextBreakWidgetView.swift */; };
 		AF07D90DECF481D9BC4BF2A4 /* FocusFilterState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF60C34EEC5B053765CB3492 /* FocusFilterState.swift */; };
+		B148C920EFDDBC9AC2E418EE /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8F0A6674FC5ACD432700479B /* Localizable.xcstrings */; };
 		BAB818FB357920AFC3F2ED80 /* HomeInactiveContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFC6025C2E6D026BF5C9100D /* HomeInactiveContent.swift */; };
 		BBBDC593912D1E4D93E8029E /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4DA86464644B22D6DDEC9A3 /* WatchSyncManager.swift */; };
+		BBFA6529AF82392516BC92D0 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8F0A6674FC5ACD432700479B /* Localizable.xcstrings */; };
 		BC94BE8ED90E217B4DAF5E4E /* WelcomeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB3AB4D9B0DCA29B4392D73 /* WelcomeStep.swift */; };
 		BCA8879B4025DE2A3A8F839A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D7334BA6C6CD39A3EDA7127E /* Assets.xcassets */; };
 		C0D40E81FA7C499DD64270C8 /* HomePausedContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCCE58EA64EBDCC7300F3E8C /* HomePausedContent.swift */; };
@@ -156,6 +159,7 @@
 		861ED7BC5F7EB566B4922A80 /* iCareWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iCareWatchApp.swift; sourceTree = "<group>"; };
 		86E14B2986A4FD7F9FE77FA1 /* SyncState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncState.swift; sourceTree = "<group>"; };
 		8DF6D1362B847D606EEC8584 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		8F0A6674FC5ACD432700479B /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		9B566CD4E95DB27F6B30D399 /* iCareWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = iCareWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9D07CF6C265CF285039ADE0B /* ReminderSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSettings.swift; sourceTree = "<group>"; };
 		A54937F6A82449F73BD16E27 /* iCareApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iCareApp.swift; sourceTree = "<group>"; };
@@ -435,6 +439,7 @@
 			isa = PBXGroup;
 			children = (
 				D7334BA6C6CD39A3EDA7127E /* Assets.xcassets */,
+				8F0A6674FC5ACD432700479B /* Localizable.xcstrings */,
 				A000493F35D6D5E3A7A5E1FA /* DesignSystem */,
 				A63B85451018E24050BA58F6 /* Models */,
 				C782551BF85B23773966E2AD /* Services */,
@@ -450,7 +455,7 @@
 			path = History;
 			sourceTree = "<group>";
 		};
-		"TEMP_7C823246-E4E6-4818-B704-12BA65064EBF" /* Services */ = {
+		"TEMP_1F0F1694-1940-4575-B860-ABF0BBC2DE4B" /* Services */ = {
 			isa = PBXGroup;
 			children = (
 			);
@@ -465,6 +470,7 @@
 			buildConfigurationList = 10E50865E142DA10BF744AE6 /* Build configuration list for PBXNativeTarget "iCareWidget" */;
 			buildPhases = (
 				F97BF5C506391FB133B6DE4F /* Sources */,
+				B6A4D5179C00F65F41EBE7DC /* Resources */,
 			);
 			buildRules = (
 			);
@@ -574,6 +580,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				BCA8879B4025DE2A3A8F839A /* Assets.xcassets in Resources */,
+				B148C920EFDDBC9AC2E418EE /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6A4D5179C00F65F41EBE7DC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F3C900B89C51113A5D99EB6 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -582,6 +597,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				43CDCC110EFE5713CBDBB74A /* Assets.xcassets in Resources */,
+				BBFA6529AF82392516BC92D0 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -859,6 +875,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = targeted;
 				SWIFT_VERSION = 5.9;
@@ -921,6 +938,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = targeted;
 				SWIFT_VERSION = 5.9;

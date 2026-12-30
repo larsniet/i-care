@@ -1,0 +1,6 @@
+iCare teraz hovorí po slovensky a ďalšími 33 jazykmi – na iPhone, iPade, Apple Watch aj vo widgete.
+
+• Nové widgety na plochu a zamknutú obrazovku: pozrite si ďalšiu prestávku a začnite ju klepnutím
+• Pripravené pre iPhone Duo, s dvoma stĺpcami na šírku aj na iPhone a iPade
+• Nové nastavenie „Ticho pri nečinnosti“: pripomienky prestanú, keď na dve nezareagujete
+• Opravené: pripomienky prestali po opustení aplikácie počas prestávky a Apple Watch mylne hlásili vypnuté hlásenia

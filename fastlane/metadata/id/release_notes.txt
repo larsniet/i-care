@@ -1,0 +1,6 @@
+iCare kini hadir dalam bahasa Indonesia dan 33 bahasa lain, di iPhone, iPad, Apple Watch, dan widget.
+
+• Widget baru untuk Layar Utama dan Layar Terkunci: lihat istirahat berikutnya dan mulai dengan satu ketukan
+• Dibuat untuk iPhone Duo, dengan dua kolom dalam mode lanskap juga di iPhone dan iPad
+• Pengaturan baru "Senyap Jika Diabaikan": pengingat berhenti setelah dua tidak ditanggapi
+• Diperbaiki: pengingat berhenti setelah keluar dari app saat istirahat, dan Apple Watch keliru menyebut notifikasi nonaktif

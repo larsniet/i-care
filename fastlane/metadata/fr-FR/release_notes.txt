@@ -1,0 +1,6 @@
+iCare parle désormais français et 33 autres langues, sur iPhone, iPad, Apple Watch et dans le widget.
+
+• Nouveaux widgets pour l’écran d’accueil et l’écran verrouillé : voyez votre prochaine pause et démarrez-la d’un geste
+• Conçu pour l’iPhone Duo, avec un affichage sur deux colonnes en mode paysage, aussi sur iPhone et iPad
+• Nouveau réglage « Silence si ignorés » : les rappels s’arrêtent quand deux restent sans réponse
+• Corrigé : les rappels qui s’arrêtaient en quittant l’app pendant une pause, et l’Apple Watch qui signalait à tort des notifications désactivées

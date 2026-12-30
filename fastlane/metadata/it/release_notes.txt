@@ -1,0 +1,6 @@
+iCare ora parla italiano e altre 33 lingue, su iPhone, iPad, Apple Watch e nel widget.
+
+• Nuovi widget per la schermata Home e la schermata di blocco: vedi la prossima pausa e avviala con un tocco
+• Pensata per iPhone Duo, con due colonne in orizzontale anche su iPhone e iPad
+• Nuova impostazione "Silenzio se ignorati": i promemoria si fermano dopo due senza risposta
+• Risolto: i promemoria si fermavano uscendo dall’app durante una pausa, e Apple Watch segnalava per errore le notifiche disattivate

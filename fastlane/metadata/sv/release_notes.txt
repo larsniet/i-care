@@ -1,0 +1,6 @@
+iCare talar nu svenska och 33 andra språk, på iPhone, iPad, Apple Watch och i widgeten.
+
+• Nya widgetar för hemskärmen och låsskärmen: se nästa paus och starta den med ett tryck
+• Gjord för iPhone Duo, med två kolumner i liggande läge även på iPhone och iPad
+• Ny inställning ”Tyst när du inte svarar”: påminnelserna slutar när två har lämnats obesvarade
+• Åtgärdat: påminnelser slutade om du lämnade appen under en paus, och Apple Watch visade felaktigt att notiser var avstängda

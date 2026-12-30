@@ -19,5 +19,7 @@ struct ProgressRing: View {
                 .rotationEffect(.degrees(-90))
         }
         .frame(width: size, height: size)
+        // Clockwise from the top in every language: right-to-left layouts would mirror it.
+        .environment(\.layoutDirection, .leftToRight)
     }
 }
