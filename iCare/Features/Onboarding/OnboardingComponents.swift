@@ -33,7 +33,8 @@ struct OnboardingStepLayout<Content: View>: View {
                     .padding(.bottom, ICareSpacing.sm)
 
                 Text(message)
-                    .font(ICareTypography.body)
+                    // Not .body: at some widths that lost the last word instead of taking an extra line.
+                    .scaledFont(size: 17)
                     .foregroundStyle(ICareColors.textSecondary)
                     .padding(.bottom, layout.isWide ? 0 : gap)
             } trailing: {

@@ -22,7 +22,7 @@ struct WelcomeStep: View {
     // MARK: - Hero
 
     /// Smaller on short screens, so the three cards below it fit.
-    private var heroScale: CGFloat { layout.isShort ? 0.6 : 1 }
+    private var heroScale: CGFloat { layout.isShort ? 0.5 : 1 }
 
     private var heroVisual: some View {
         ZStack {
