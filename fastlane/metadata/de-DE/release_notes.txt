@@ -1,0 +1,6 @@
+iCare spricht jetzt Deutsch und 33 weitere Sprachen, auf iPhone, iPad, Apple Watch und im Widget.
+
+• Neue Widgets für Home-Bildschirm und Sperrbildschirm: Sieh deine nächste Pause und starte sie mit einem Tipp
+• Gemacht für iPhone Duo, mit zweispaltigem Layout im Querformat auch auf iPhone und iPad
+• Neue Einstellung „Ruhe, wenn du nicht reagierst“: Erinnerungen stoppen, wenn zwei unbeantwortet bleiben
+• Behoben: Erinnerungen stoppten, wenn die App während einer Pause verlassen wurde, und die Apple Watch meldete fälschlich ausgeschaltete Mitteilungen

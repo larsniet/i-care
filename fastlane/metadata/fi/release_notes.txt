@@ -1,0 +1,6 @@
+iCare puhuu nyt suomea ja 33 muuta kieltä iPhonessa, iPadissa, Apple Watchissa ja widgetissä.
+
+• Uudet widgetit Koti-valikkoon ja lukitulle näytölle: näe seuraava tauko ja aloita se napautuksella
+• Tehty iPhone Duolle, ja kaksi palstaa vaakasuunnassa myös iPhonessa ja iPadissa
+• Uusi asetus ”Hiljaa, jos et reagoi”: muistutukset loppuvat, kun kahteen ei ole vastattu
+• Korjattu: muistutukset loppuivat, jos apista poistui tauon aikana, ja Apple Watch väitti virheellisesti ilmoitusten olevan pois päältä

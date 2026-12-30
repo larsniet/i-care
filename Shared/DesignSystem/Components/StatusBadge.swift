@@ -26,7 +26,7 @@ struct StatusBadge: View {
         }
     }
 
-    private var label: String {
+    private var label: LocalizedStringKey {
         switch status {
         case .active: "Active"
         case .paused: "Paused"

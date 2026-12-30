@@ -1,0 +1,6 @@
+iCare artık Türkçe ve 33 dil daha konuşuyor; iPhone, iPad, Apple Watch ve araç takımında.
+
+• Ana Ekran ve Kilitli Ekran için yeni araç takımları: sonraki molanı gör ve tek dokunuşla başlat
+• iPhone Duo için hazırlandı; yatay konumda iPhone ve iPad'de de iki sütunlu düzen
+• Yeni ayar "Yanıtsız Kalınca Sus": iki hatırlatma yanıtsız kalınca hatırlatmalar durur
+• Düzeltildi: mola sırasında uygulamadan çıkınca hatırlatmalar duruyordu ve Apple Watch bildirimlerin kapalı olduğunu yanlışlıkla gösteriyordu

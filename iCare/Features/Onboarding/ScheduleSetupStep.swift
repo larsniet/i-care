@@ -80,7 +80,7 @@ struct ScheduleSetupStep: View {
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: ICareSpacing.sm) {
                             timeBlock(label: "START", binding: startTimeBinding)
-                            Image(systemName: "arrow.right")
+                            Image(systemName: "arrow.forward")
                                 .scaledFont(size: 12, weight: .medium)
                                 .foregroundStyle(ICareColors.textTertiary)
                             timeBlock(label: "END", binding: endTimeBinding)
@@ -134,18 +134,18 @@ struct ScheduleSetupStep: View {
 
     // MARK: - Helpers
 
-    private func sectionLabel(_ text: String) -> some View {
+    private func sectionLabel(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .scaledFont(size: 11, weight: .semibold)
             .foregroundStyle(ICareColors.textTertiary)
-            .tracking(1.5)
+            .tracking(ICareTypography.letterSpacing(1.5))
             .padding(.bottom, ICareSpacing.sm)
             .padding(.leading, ICareSpacing.xs)
     }
 
     private func settingsRow<Trailing: View>(
-        title: String,
-        subtitle: String,
+        title: LocalizedStringKey,
+        subtitle: LocalizedStringKey,
         @ViewBuilder trailing: () -> Trailing
     ) -> some View {
         HStack(alignment: .center, spacing: ICareSpacing.md) {
@@ -164,13 +164,13 @@ struct ScheduleSetupStep: View {
         .padding(.vertical, ICareSpacing.md)
     }
 
-    private func timeBlock(label: String, binding: Binding<Date>) -> some View {
+    private func timeBlock(label: LocalizedStringKey, binding: Binding<Date>) -> some View {
         HStack(spacing: ICareSpacing.xs) {
             Text(label)
                 .scaledFont(size: 10, weight: .semibold)
                 .fixedSize()
                 .foregroundStyle(ICareColors.textTertiary)
-                .tracking(0.5)
+                .tracking(ICareTypography.letterSpacing(0.5))
             DatePicker("", selection: binding, displayedComponents: .hourAndMinute)
                 .labelsHidden()
                 .tint(ICareColors.brand)

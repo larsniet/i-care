@@ -20,12 +20,13 @@ struct WatchNotificationView: View {
                             .font(ICareTypography.headline)
                             .foregroundStyle(ICareColors.textPrimary)
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
 
                         Text("Look away for 20 seconds")
                             .font(ICareTypography.body)
                             .foregroundStyle(ICareColors.textSecondary)
                             .multilineTextAlignment(.center)
-                            .minimumScaleFactor(0.85)
+                            .minimumScaleFactor(0.7)
 
                         Button {
                             appState.startBreak()
@@ -35,7 +36,7 @@ struct WatchNotificationView: View {
                                 .font(ICareTypography.headline)
                                 .foregroundStyle(ICareColors.onBrand)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, ICareSpacing.md)
+                                .padding(.vertical, ICareSpacing.sm)
                                 .background(ICareColors.brand)
                                 .clipShape(RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.md))
                         }

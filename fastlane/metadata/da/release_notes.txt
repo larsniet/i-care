@@ -1,0 +1,6 @@
+iCare taler nu dansk og 33 andre sprog på iPhone, iPad, Apple Watch og i widgetten.
+
+• Nye widgets til hjemmeskærmen og låseskærmen: Se din næste pause, og start den med et tryk
+• Lavet til iPhone Duo, med to kolonner i liggende format også på iPhone og iPad
+• Ny indstilling "Stille, når du ikke svarer": Påmindelser stopper, når to er ubesvarede
+• Rettet: Påmindelser stoppede, hvis du forlod appen under en pause, og Apple Watch viste fejlagtigt, at notifikationer var slået fra

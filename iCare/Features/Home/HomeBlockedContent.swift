@@ -21,7 +21,7 @@ struct HomeBlockedRing: View {
                 Text("NOTIFICATIONS OFF")
                     .scaledFont(size: 11, weight: .semibold)
                     .foregroundStyle(ICareColors.statusBlocked)
-                    .tracking(1.5)
+                    .tracking(ICareTypography.letterSpacing(1.5))
 
                 Image(systemName: "bell.slash")
                     .font(.system(size: 48, weight: .ultraLight))
@@ -32,6 +32,7 @@ struct HomeBlockedRing: View {
                     .foregroundStyle(ICareColors.textSecondary)
                     .multilineTextAlignment(.center)
             }
+            .insideRing(ringSize)
         }
     }
 }
@@ -58,7 +59,7 @@ struct HomeBlockedButtons: View {
             HStack(spacing: ICareSpacing.sm) {
                 Image(systemName: canAskDirectly ? "bell.fill" : "gear")
                     .scaledFont(size: 14)
-                Text(canAskDirectly ? "Enable Notifications" : "Open Settings")
+                Text(canAskDirectly ? "Enable Notifications" : "Open Settings").fitsOneLine()
             }
             .scaledFont(size: 16, weight: .semibold)
             .foregroundStyle(ICareColors.onBrand)

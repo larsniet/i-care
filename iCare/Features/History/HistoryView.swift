@@ -76,12 +76,12 @@ struct HistoryView: View {
             HStack(spacing: ICareSpacing.base) {
                 statBlock(
                     value: "\(appState.todaySummary.completedBreakCount)",
-                    label: "Completed",
+                    label: "count.completed",
                     color: ICareColors.brand
                 )
                 statBlock(
                     value: "\(appState.todaySummary.skippedBreakCount)",
-                    label: "Dismissed",
+                    label: "count.dismissed",
                     color: ICareColors.statusPaused
                 )
             }
@@ -91,7 +91,7 @@ struct HistoryView: View {
         .clipShape(RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.lg))
     }
 
-    private func statBlock(value: String, label: String, color: Color) -> some View {
+    private func statBlock(value: String, label: LocalizedStringKey, color: Color) -> some View {
         VStack(spacing: ICareSpacing.xs) {
             Text(value)
                 .font(.system(size: 32, weight: .semibold, design: .rounded))
@@ -99,7 +99,7 @@ struct HistoryView: View {
             Text(label)
                 .scaledFont(size: 12, weight: .medium)
                 .foregroundStyle(ICareColors.textTertiary)
-                .tracking(0.5)
+                .tracking(ICareTypography.letterSpacing(0.5))
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, ICareSpacing.md)
@@ -135,7 +135,7 @@ struct HistoryView: View {
             Text("TODAY'S BREAKS")
                 .scaledFont(size: 11, weight: .semibold)
                 .foregroundStyle(ICareColors.textTertiary)
-                .tracking(1.5)
+                .tracking(ICareTypography.letterSpacing(1.5))
                 .padding(.leading, ICareSpacing.xs)
 
             VStack(spacing: 0) {
@@ -183,14 +183,10 @@ struct HistoryView: View {
     // MARK: - Helpers
 
     private var todayDateString: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d"
-        return formatter.string(from: Date())
+        Date().formatted(.dateTime.month(.abbreviated).day())
     }
 
     private func recordTimeString(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "h:mm a"
-        return formatter.string(from: date)
+        date.formatted(date: .omitted, time: .shortened)
     }
 }

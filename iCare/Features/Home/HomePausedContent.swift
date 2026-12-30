@@ -20,7 +20,7 @@ struct HomePausedRing: View {
                 Text("PAUSED")
                     .scaledFont(size: 11, weight: .semibold)
                     .foregroundStyle(ICareColors.statusPaused)
-                    .tracking(1.5)
+                    .tracking(ICareTypography.letterSpacing(1.5))
 
                 Image(systemName: "pause.circle")
                     .font(.system(size: 52, weight: .ultraLight))
@@ -30,6 +30,7 @@ struct HomePausedRing: View {
                     .scaledFont(size: 15, weight: .regular)
                     .foregroundStyle(ICareColors.textSecondary)
             }
+            .insideRing(ringSize)
         }
     }
 }
@@ -44,7 +45,7 @@ struct HomePausedButtons: View {
             HStack(spacing: ICareSpacing.sm) {
                 Image(systemName: "play.fill")
                     .scaledFont(size: 12)
-                Text("Resume Reminders")
+                Text("Resume Reminders").fitsOneLine()
             }
             .scaledFont(size: 16, weight: .semibold)
             .foregroundStyle(ICareColors.onBrand)

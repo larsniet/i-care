@@ -46,6 +46,7 @@ struct WatchHomeView: View {
                 .foregroundStyle(ICareColors.brand)
 
             Text("Open iCare on\nyour iPhone to\nget started.")
+                .minimumScaleFactor(0.7)
                 .font(ICareTypography.body)
                 .foregroundStyle(ICareColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -97,7 +98,7 @@ struct WatchHomeView: View {
         .overlay(alignment: .bottom) {
             if hasBottomButtons {
                 bottomButtons
-                    .padding(.horizontal, ICareSpacing.base)
+                    .padding(.horizontal, ICareSpacing.xs)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -142,10 +143,11 @@ struct WatchHomeView: View {
                         appState.startBreak()
                         showCountdown = true
                     } label: {
-                        Text("Start")
+                        Text("Start").fitsOneLine()
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(ICareColors.onBrand)
-                            .padding(.horizontal, ICareSpacing.base)
+                            .frame(minWidth: 50)
+                            .padding(.horizontal, ICareSpacing.sm)
                             .padding(.vertical, 6)
                             .background(ICareColors.brand)
                             .clipShape(Capsule())
@@ -188,10 +190,11 @@ struct WatchHomeView: View {
                 appState.startBreak()
                 showCountdown = true
             } label: {
-                Text("Start")
+                Text("Start").fitsOneLine()
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(ICareColors.onBrand)
-                    .padding(.horizontal, ICareSpacing.base)
+                    .frame(minWidth: 50)
+                    .padding(.horizontal, ICareSpacing.sm)
                     .padding(.vertical, 6)
                     .background(ICareColors.brand)
                     .clipShape(Capsule())
@@ -219,10 +222,11 @@ struct WatchHomeView: View {
             Button {
                 appState.resume()
             } label: {
-                Text("Resume")
+                Text("Resume").fitsOneLine()
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(ICareColors.onBrand)
-                    .padding(.horizontal, ICareSpacing.base)
+                    .frame(minWidth: 50)
+                    .padding(.horizontal, ICareSpacing.sm)
                     .padding(.vertical, 6)
                     .background(ICareColors.brand)
                     .clipShape(Capsule())
@@ -316,7 +320,7 @@ struct WatchHomeView: View {
                 Text("PAUSED")
                     .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(ICareColors.statusPaused)
-                    .tracking(1.2)
+                    .tracking(ICareTypography.letterSpacing(1.2))
             }
         }
     }
@@ -366,6 +370,7 @@ struct WatchHomeView: View {
     private var breaksRow: some View {
         HStack {
             Text(breakCountText)
+                .fitsOneLine()
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(ICareColors.textPrimary)
 
@@ -382,8 +387,7 @@ struct WatchHomeView: View {
     }
 
     private var breakCountText: String {
-        let n = appState.todaySummary.completedBreakCount
-        return n == 1 ? "1 break" : "\(n) breaks"
+        String(localized: "\(appState.todaySummary.completedBreakCount) breaks")
     }
 
     // MARK: - Time Helpers
@@ -396,10 +400,9 @@ struct WatchHomeView: View {
 
     private func nextBreakTimeLabel(at date: Date) -> String {
         guard let next = appState.runtimeState.nextReminderAt else { return "" }
-        if next.timeIntervalSince(date) <= 0 { return "Break due" }
-        let formatter = DateFormatter()
-        formatter.dateFormat = "H:mm"
-        return "at \(formatter.string(from: next))"
+        if next.timeIntervalSince(date) <= 0 { return String(localized: "Break due") }
+        let time = next.formatted(date: .omitted, time: .shortened)
+        return String(localized: "at \(time)", comment: "When the next break is: a time")
     }
 
     private func secondsRemaining(at date: Date) -> Int {
@@ -418,12 +421,10 @@ struct WatchHomeView: View {
 
     private var resumesLabel: String {
         guard let next = appState.runtimeState.nextReminderAt else { return "" }
-        let formatter = DateFormatter()
         if Calendar.current.isDateInTomorrow(next) {
-            formatter.dateFormat = "H:mm"
-            return "Tomorrow \(formatter.string(from: next))"
+            let time = next.formatted(date: .omitted, time: .shortened)
+            return String(localized: "Tomorrow \(time)", comment: "A time")
         }
-        formatter.dateFormat = "EEE H:mm"
-        return formatter.string(from: next)
+        return next.formatted(.dateTime.weekday(.abbreviated).hour().minute())
     }
 }

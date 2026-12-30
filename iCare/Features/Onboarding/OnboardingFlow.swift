@@ -36,7 +36,7 @@ struct OnboardingFlow: View {
                     Text("STEP \(displayStep) OF \(totalSteps)")
                         .scaledFont(size: 11, weight: .semibold)
                         .foregroundStyle(ICareColors.textTertiary)
-                        .tracking(1.5)
+                        .tracking(ICareTypography.letterSpacing(1.5))
                         .contentTransition(.numericText())
                 }
                 .padding(.horizontal, ICareSpacing.lg)
@@ -83,15 +83,15 @@ struct OnboardingFlow: View {
         VStack(spacing: 0) {
             switch currentStep {
             case 0:
-                primaryButton("Get Started", icon: "arrow.right") { goTo(1) }
+                primaryButton("Get Started", icon: "arrow.forward") { goTo(1) }
                 backButton { }.hidden()
 
             case 1:
-                primaryButton("Continue", icon: "arrow.right") { goTo(2) }
+                primaryButton("Continue", icon: "arrow.forward") { goTo(2) }
                 backButton { goTo(0) }
 
             case 2:
-                primaryButton("Continue", icon: "arrow.right") { goTo(3) }
+                primaryButton("Continue", icon: "arrow.forward") { goTo(3) }
                 backButton { goTo(1) }
 
             default:
@@ -105,10 +105,10 @@ struct OnboardingFlow: View {
         .animation(.none, value: currentStep)
     }
 
-    private func primaryButton(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+    private func primaryButton(_ title: LocalizedStringKey, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: ICareSpacing.sm) {
-                Text(title)
+                Text(title).fitsOneLine()
                 Image(systemName: icon)
                     .scaledFont(size: 14, weight: .semibold)
             }
@@ -122,7 +122,7 @@ struct OnboardingFlow: View {
         .buttonStyle(OnboardingButtonStyle())
     }
 
-    private func backButton(_ label: String = "Back", action: @escaping () -> Void) -> some View {
+    private func backButton(_ label: LocalizedStringKey = "Back", action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)
                 .font(ICareTypography.headline)

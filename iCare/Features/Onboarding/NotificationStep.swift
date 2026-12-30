@@ -26,7 +26,7 @@ struct NotificationStep: View {
         }
     }
 
-    private func benefitCard(icon: String, title: String, detail: String) -> some View {
+    private func benefitCard(icon: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
         HStack(alignment: .center, spacing: ICareSpacing.base) {
             Image(systemName: icon)
                 .scaledFont(size: 20)

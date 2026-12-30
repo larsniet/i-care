@@ -1,0 +1,6 @@
+iCare vorbește acum română și alte 33 de limbi, pe iPhone, iPad, Apple Watch și în widget.
+
+• Widgeturi noi pentru ecranul principal și ecranul de blocare: vezi următoarea pauză și începe-o cu o atingere
+• Creat pentru iPhone Duo, cu două coloane pe orizontală și pe iPhone și iPad
+• Configurare nouă „Oprire dacă sunt ignorate”: mementourile se opresc după două fără răspuns
+• Rezolvat: mementourile se opreau la ieșirea din aplicație în timpul unei pauze, iar Apple Watch indica greșit că notificările sunt dezactivate

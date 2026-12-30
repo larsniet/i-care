@@ -1,0 +1,6 @@
+iCare spreekt nu ook Nederlands en nog 33 talen, op iPhone, iPad, Apple Watch en in de widget.
+
+• Nieuwe widgets voor je beginscherm en toegangsscherm: zie je volgende pauze en start die met één tik
+• Gemaakt voor iPhone Duo, met twee kolommen in liggende stand, ook op iPhone en iPad
+• Nieuwe instelling ‘Stil als je niet reageert’: herinneringen stoppen nadat je er twee niet hebt beantwoord
+• Opgelost: herinneringen stopten als je de app tijdens een pauze verliet, en Apple Watch meldde ten onrechte dat meldingen uitstonden

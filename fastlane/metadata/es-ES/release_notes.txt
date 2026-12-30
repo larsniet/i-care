@@ -1,0 +1,6 @@
+iCare ya habla español y otros 33 idiomas, en iPhone, iPad, Apple Watch y en el widget.
+
+• Nuevos widgets para la pantalla de inicio y la pantalla bloqueada: consulta tu próximo descanso e inícialo con un toque
+• Diseñado para el iPhone Duo, con dos columnas en horizontal también en iPhone y iPad
+• Nuevo ajuste «Silenciar si los ignoro»: los recordatorios se detienen cuando dos quedan sin respuesta
+• Corregido: los recordatorios se detenían al salir de la app durante un descanso, y el Apple Watch indicaba por error que las notificaciones estaban desactivadas

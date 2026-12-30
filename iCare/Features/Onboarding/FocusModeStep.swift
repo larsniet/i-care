@@ -30,7 +30,7 @@ struct FocusModeStep: View {
         }
     }
 
-    private func instructionCard(step: String, title: String, detail: String) -> some View {
+    private func instructionCard(step: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
         HStack(alignment: .center, spacing: ICareSpacing.base) {
             Text(step)
                 .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -77,7 +77,7 @@ struct FocusModeStep: View {
 
                 Spacer(minLength: 0)
 
-                Image(systemName: "arrow.up.right")
+                Image(systemName: "arrow.up.forward")
                     .scaledFont(size: 13, weight: .semibold)
                     .foregroundStyle(ICareColors.textTertiary)
             }

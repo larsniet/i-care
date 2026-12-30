@@ -1,0 +1,6 @@
+iCare now speaks 34 more languages, on iPhone, iPad, Apple Watch and in the widget.
+
+• New widgets for your Home Screen and Lock Screen: see your next break and start it with a tap
+• Made for iPhone Duo, with a two-column layout in landscape on iPhone and iPad too
+• New setting "Quiet When Ignored": reminders stop after two go unanswered
+• Fixed: reminders stopping after leaving the app during a break, and Apple Watch wrongly saying notifications are off

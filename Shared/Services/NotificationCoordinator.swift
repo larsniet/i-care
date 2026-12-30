@@ -29,14 +29,14 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate,
     func registerCategories() {
         let startAction = UNNotificationAction(
             identifier: Self.startActionID,
-            title: "Start",
+            title: String(localized: "Start"),
             options: [.foreground]
         )
         // Not "Dismiss": watchOS adds its own Dismiss (which only closes the
         // notification), and reminders forwarded from the iPhone use these titles.
         let dismissAction = UNNotificationAction(
             identifier: Self.dismissActionID,
-            title: "Skip break",
+            title: String(localized: "Skip break"),
             options: [.destructive]
         )
         let category = UNNotificationCategory(
@@ -80,7 +80,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate,
         let batch = Int(Date().timeIntervalSince1970)
         for (index, date) in dates.enumerated() {
             let content = UNMutableNotificationContent()
-            content.title = "Time for a break"
+            content.title = String(localized: "Time for a break")
             content.body = Self.bodies[index % Self.bodies.count]
             content.categoryIdentifier = Self.categoryIdentifier
             if settings.soundEnabled {
@@ -135,8 +135,8 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate,
 
     func scheduleBreakComplete(at date: Date, soundEnabled: Bool) {
         let content = UNMutableNotificationContent()
-        content.title = "Break complete"
-        content.body = "Great job! Your eyes will thank you."
+        content.title = String(localized: "Break complete")
+        content.body = String(localized: "Great job! Your eyes will thank you.")
         content.sound = soundEnabled ? .default : nil
 
         let trigger = UNTimeIntervalNotificationTrigger(
@@ -211,9 +211,9 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate,
     // MARK: - Private
 
     private static let bodies = [
-        "Look at something in the distance",
-        "Time for a visual break",
-        "Look away for 20 seconds",
+        String(localized: "Look at something in the distance"),
+        String(localized: "Time for a visual break"),
+        String(localized: "Look away for 20 seconds"),
     ]
 
     private func mapStatus(_ status: UNAuthorizationStatus) -> NotificationAuthorizationStatus {

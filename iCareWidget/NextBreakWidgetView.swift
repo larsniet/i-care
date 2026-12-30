@@ -46,6 +46,8 @@ struct NextBreakWidgetView: View {
             Label(display.caption, systemImage: display.symbol)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(ICareColors.brand)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
 
             headline
                 .font(.system(size: display.isTimer ? 34 : 20, weight: display.isTimer ? .light : .semibold, design: .rounded))
@@ -70,8 +72,9 @@ struct NextBreakWidgetView: View {
             Text("Take a break")
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.6)
                 .foregroundStyle(ICareColors.onBrand)
+                .padding(.horizontal, ICareSpacing.xs)
                 .frame(maxWidth: .infinity)
                 .frame(height: 36)
                 .background(ICareColors.brand, in: RoundedRectangle(cornerRadius: ICareSpacing.CornerRadius.md))
@@ -193,10 +196,10 @@ private extension WidgetSnapshot.Display {
 
     var caption: String {
         switch self {
-        case .countdown: "Next break"
-        case .onBreak: "On a break"
-        case .breakDue: "Break due"
-        case .resumes: "Next break"
+        case .countdown: String(localized: "Next break")
+        case .onBreak: String(localized: "On a break")
+        case .breakDue: String(localized: "Break due")
+        case .resumes: String(localized: "Next break")
         case .paused, .blocked, .inactive, .needsSetup: "iCare"
         }
     }
@@ -204,13 +207,13 @@ private extension WidgetSnapshot.Display {
     var message: String {
         switch self {
         case .countdown, .onBreak: caption
-        case .breakDue: "Time for a break"
+        case .breakDue: String(localized: "Time for a break")
         case .resumes(let date):
             date.formatted(.dateTime.weekday(.abbreviated).hour().minute())
-        case .paused: "Reminders paused"
-        case .blocked: "Notifications are off"
-        case .inactive: "Reminders are off"
-        case .needsSetup: "Open iCare to set up"
+        case .paused: String(localized: "Reminders paused")
+        case .blocked: String(localized: "Notifications are off")
+        case .inactive: String(localized: "Reminders are off")
+        case .needsSetup: String(localized: "Open iCare to set up")
         }
     }
 }
