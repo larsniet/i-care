@@ -94,7 +94,7 @@ struct SettingsView: View {
                         Text("Interval")
                             .scaledFont(size: 15, weight: .medium)
                             .foregroundStyle(ICareColors.textPrimary)
-                        Spacer()
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                         Picker("", selection: intervalMinutesBinding) {
                             ForEach(Set(intervalOptions + [selectedIntervalMinutes]).sorted(), id: \.self) { minutes in
                                 Text("\(minutes) min").tag(minutes)
@@ -112,7 +112,7 @@ struct SettingsView: View {
                         Text("Break Duration")
                             .scaledFont(size: 15, weight: .medium)
                             .foregroundStyle(ICareColors.textPrimary)
-                        Spacer()
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                         Picker("", selection: breakDurationSecondsBinding) {
                             ForEach(Set(breakDurationOptions + [selectedBreakDurationSeconds]).sorted(), id: \.self) { seconds in
                                 Text("\(seconds) sec").tag(seconds)
@@ -321,6 +321,7 @@ struct SettingsView: View {
 
     private func settingsRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         content()
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, ICareSpacing.base)
             .padding(.vertical, ICareSpacing.md)
     }
