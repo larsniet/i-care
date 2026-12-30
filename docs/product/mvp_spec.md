@@ -93,7 +93,7 @@ Do not include in v1:
 Good additions to consider after v1:
 
 - Apple Watch complication showing next break
-- iPhone widget showing next reminder
+- iPhone widget showing next reminder (added: Home and Lock Screen, with a button to start a break)
 - Quick actions in notification: Start now / Snooze 5 min / Skip
 - Temporary pause modes: pause 1 hour, pause until tomorrow
 - Simple daily and weekly completion stats

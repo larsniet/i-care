@@ -9,6 +9,7 @@ struct CountdownView: View {
 
     @State private var isComplete = false
     @State private var didStart = false
+    @State private var breakStart: Date?
     @State private var endDate: Date?
     @State private var duration: Int = 20
 
@@ -44,7 +45,7 @@ struct CountdownView: View {
             if appState.breakStartedAt == nil {
                 appState.startBreak()
             }
-            endDate = (appState.breakStartedAt ?? Date()).addingTimeInterval(Double(duration))
+            follow(appState.breakStartedAt ?? Date())
             if appState.settings.hapticsEnabled {
                 notificationHaptic.prepare()
                 impactHaptic.prepare()
@@ -74,10 +75,20 @@ struct CountdownView: View {
             }
         }
         .onChange(of: appState.breakStartedAt) { _, newValue in
-            if newValue == nil && !isComplete {
+            if let newValue {
+                if newValue != breakStart { follow(newValue) }
+            } else if !isComplete {
                 dismiss()
             }
         }
+    }
+
+    /// Counts down the break that started at `start`. The widget can start a new one
+    /// while this screen is still showing the last.
+    private func follow(_ start: Date) {
+        breakStart = start
+        endDate = start.addingTimeInterval(Double(duration))
+        isComplete = false
     }
 
     private func countdownContent(remaining: Int, progress: Double) -> some View {
@@ -136,6 +147,10 @@ struct CountdownView: View {
     }
 
     private func finishBreak(type requested: BreakCompletionType) {
+        if let current = appState.breakStartedAt, current != breakStart {
+            follow(current)
+            return
+        }
         // Dismissing once the time is already up still means the break was taken.
         let isPastEnd = endDate.map { $0.timeIntervalSinceNow <= 1.5 } ?? false
         let type: BreakCompletionType = requested == .skipped && isPastEnd ? .completed : requested
@@ -160,7 +175,7 @@ struct CountdownView: View {
         appState.endBreak(type: type, device: .iphone)
 
         DispatchQueue.main.asyncAfter(deadline: .now() + (type == .completed ? 1.5 : 0)) {
-            dismiss()
+            if isComplete { dismiss() }
         }
     }
 }

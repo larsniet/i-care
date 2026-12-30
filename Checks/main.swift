@@ -72,6 +72,52 @@ check(batch.allSatisfy { (9..<17).contains(calendar.component(.hour, from: $0)) 
 check(ReminderEngine.upcomingReminderDates(after: at(10, 0), settings: ReminderSettings()).isEmpty,
       "disabled reminders should schedule nothing")
 
+// Widget: counts down, stays due while unanswered, and moves on after the day's last reminder.
+let widgetTimes = ReminderEngine.upcomingReminderDates(after: at(16, 10), settings: settings, limit: 4)
+let widget = WidgetSnapshot(status: .active, reminders: widgetTimes) // 16:30, 16:50, Sat 09:00, 09:20
+check(widget.display(at: at(16, 15)) == .countdown(from: at(16, 10), to: at(16, 30)), "widget should count down to 16:30")
+check(widget.display(at: at(16, 30)) == .breakDue, "widget should be due at 16:30")
+check(widget.display(at: at(16, 55)) == .breakDue, "widget should still be due at 16:55")
+check(widget.display(at: at(17, 10)) == .resumes(at: at(9, 0, day: 24)), "widget should show tomorrow once the day is over")
+check(widget.display(at: at(8, 45, day: 24)) == .countdown(from: at(8, 40, day: 24), to: at(9, 0, day: 24)),
+      "widget should count down again before the first reminder")
+check(widget.changeDates(from: at(16, 15)) ==
+      [at(16, 15), at(16, 30), at(17, 10), at(8, 30, day: 24), at(9, 0, day: 24)],
+      "widget timeline should hold exactly the moments it changes")
+
+let widgetBreak = WidgetSnapshot(status: .active, reminders: [at(10, 21)], breakEndsAt: at(10, 1))
+check(widgetBreak.display(at: at(10, 0)) == .onBreak(until: at(10, 1)), "widget should show the running break")
+check(widgetBreak.display(at: at(10, 1)) == .countdown(from: at(10, 1), to: at(10, 21)),
+      "widget should count down again when the break ends")
+check(WidgetSnapshot(status: .paused, reminders: widgetTimes).display(at: at(16, 15)) == .paused,
+      "a paused widget should not count down")
+
+// Quiet when ignored: two reminders per run, then silence until the next active day.
+var quiet = settings
+quiet.quietWhenIgnored = true
+let quietDates = ReminderEngine.deliveredReminderDates(from: at(10, 0), settings: quiet)
+check(Array(quietDates.prefix(4)) == [at(10, 0), at(10, 20), at(9, 0, day: 24), at(9, 20, day: 24)],
+      "quiet mode should deliver two reminders, then two the next morning")
+check(!ReminderEngine.isQuiet(at: at(10, 10), due: at(10, 0), settings: quiet), "one ignored reminder is not quiet yet")
+check(ReminderEngine.isQuiet(at: at(10, 30), due: at(10, 0), settings: quiet), "two ignored reminders should go quiet")
+check(!ReminderEngine.isQuiet(at: at(20, 0), due: at(16, 20), settings: quiet), "an ordinary evening is not quiet mode")
+check(!ReminderEngine.isQuiet(at: at(10, 30), due: at(10, 0), settings: settings), "never quiet with the setting off")
+var quietAnytime = quiet
+quietAnytime.activeHoursEnabled = false
+check(ReminderEngine.deliveredReminderDates(from: at(10, 0), settings: quietAnytime) == [at(10, 0), at(10, 20)],
+      "without active hours, quiet mode should stop until iCare is opened")
+check(ReminderEngine.deliveredReminderDates(from: at(10, 0), settings: settings).count == ReminderEngine.maxBatchSize,
+      "with the setting off, the full batch should be scheduled")
+
+// Settings saved before a key existed must survive the update.
+var saved = try! JSONSerialization.jsonObject(with: JSONEncoder().encode(quiet)) as! [String: Any]
+saved["quietWhenIgnored"] = nil
+saved["reminderIntervalMinutes"] = 45
+let migrated = try? JSONDecoder().decode(ReminderSettings.self, from: JSONSerialization.data(withJSONObject: saved))
+check(migrated?.reminderIntervalMinutes == 45 && migrated?.quietWhenIgnored == false, "older saved settings should be kept")
+check((try? JSONDecoder().decode(ReminderSettings.self, from: JSONEncoder().encode(quiet))) == quiet,
+      "settings should survive saving and loading")
+
 // New day: yesterday's summary and records stop counting.
 let yesterday = calendar.date(byAdding: .day, value: -1, to: Date())!
 check(!DailySummary(date: calendar.startOfDay(for: yesterday)).isToday, "yesterday's summary should not be today")

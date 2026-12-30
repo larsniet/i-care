@@ -3,6 +3,8 @@ import Foundation
 enum ReminderEngine {
 
     static let maxBatchSize = 50
+    /// Reminders in a row that may go unanswered with "quiet when ignored" on.
+    static let ignoredLimit = 2
 
     /// Computes the next valid reminder date after `referenceDate`, respecting
     /// active hours and weekday settings. Returns nil if reminders are disabled
@@ -73,6 +75,39 @@ enum ReminderEngine {
         }
 
         return results
+    }
+
+    /// The reminders to deliver from `first` on, `first` included. With "quiet when
+    /// ignored" on, each run of reminders stops after `ignoredLimit`; a run ends at a gap
+    /// such as the night, so the next active day starts again by itself.
+    static func deliveredReminderDates(from first: Date, settings: ReminderSettings) -> [Date] {
+        guard settings.quietWhenIgnored else {
+            return [first] + upcomingReminderDates(after: first, settings: settings, limit: maxBatchSize - 1)
+        }
+        // Look at every reminder in the engine's 7-day range, since most are left out.
+        let all = [first] + upcomingReminderDates(after: first, settings: settings, limit: .max)
+        let gap = TimeInterval(settings.reminderIntervalMinutes * 60) * 1.5
+        var result: [Date] = []
+        var previous: Date?
+        var countInRun = 0
+        for date in all {
+            if let previous, date.timeIntervalSince(previous) > gap { countInRun = 0 }
+            previous = date
+            countInRun += 1
+            if countInRun <= ignoredLimit { result.append(date) }
+        }
+        return Array(result.prefix(maxBatchSize))
+    }
+
+    /// Whether reminders have gone quiet at `date`, after the one due at `due` and the
+    /// next were ignored, and the regular schedule would still be reminding.
+    static func isQuiet(at date: Date, due: Date, settings: ReminderSettings) -> Bool {
+        guard settings.quietWhenIgnored, due <= date else { return false }
+        let delivered = deliveredReminderDates(from: due, settings: settings)
+        guard delivered.filter({ $0 <= date }).count >= ignoredLimit else { return false }
+        let regular = upcomingReminderDates(after: due, settings: settings, limit: .max)
+        guard let next = regular.first(where: { $0 > date }) else { return true }
+        return !delivered.contains(next)
     }
 
     /// Convenience: computes the snooze target (half the normal interval, clamped

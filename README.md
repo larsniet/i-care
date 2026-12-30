@@ -34,8 +34,10 @@ The app is fully usable on iPhone alone and meaningfully better with Apple Watch
 - **Recurring local reminders** on a configurable interval (15 -- 45 minutes)
 - **One-tap countdown** to complete a break from a notification or the app
 - **Apple Watch companion** with haptic reminders, on-wrist countdown, and WatchConnectivity sync
+- **Home and Lock Screen widget** showing the time until the next break, with a button to start one
 - **Focus filter integration** to override reminder behavior per Focus mode
 - **Configurable schedule** -- active hours, weekdays-only, break duration (10 -- 30 s)
+- **Quiet when ignored** (optional) -- reminders stop after two in a row go unanswered
 - **Pause, snooze, skip** -- stay in control without turning reminders off
 - **Today's history** -- see completed and skipped breaks at a glance
 - **No accounts, no backend, no subscriptions** -- data stays on your device
@@ -47,6 +49,8 @@ iCare/                 iPhone app (SwiftUI)
   App/                 Entry point and root navigation
   Features/            Home, Countdown, History, Settings, Onboarding
   Intents/             Focus filter (SetFocusFilterIntent)
+
+iCareWidget/           Home and Lock Screen widget (WidgetKit)
 
 iCareWatch/            watchOS app
   App/                 Entry point

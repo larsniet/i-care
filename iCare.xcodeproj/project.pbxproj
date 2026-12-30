@@ -9,9 +9,11 @@
 /* Begin PBXBuildFile section */
 		02788F82425BB08B263C9A2A /* ICareTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A06B8F84DE4C357CA9459E9 /* ICareTypography.swift */; };
 		02E175EF8253498B976A00EC /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC09812B917956EC37A0B037 /* SettingsStore.swift */; };
+		032293D9C009BE404BB8158A /* SyncState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E14B2986A4FD7F9FE77FA1 /* SyncState.swift */; };
 		0392EFA232D4AEFA7C3DC39F /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDC0ED373BEBFAC5B4823DB /* StatusBadge.swift */; };
 		03EABD71D0335BB56D8361E5 /* NotificationStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ADBC013510DD387EEA1B02F /* NotificationStep.swift */; };
 		097B21ABF8CE9A8AFF21F16D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB6C31DFF0DF82B2DFFD32A /* HomeView.swift */; };
+		0DAD117912897D4DA8342EBE /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F7407D49EA8F245F514655 /* WidgetSnapshot.swift */; };
 		113069D4C71ABB49947EA0A2 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4ABFCF98D21AF4F6A452614 /* AppState.swift */; };
 		1B6243E8FAD022C034373401 /* ICareColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E8BA8665DA578F54EC0C2A /* ICareColors.swift */; };
 		1C5429BC30DA9C2F3123EBF2 /* CompletionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E390A8DA5711BE59BBDAF828 /* CompletionTracker.swift */; };
@@ -19,14 +21,16 @@
 		2687FB3C021B4D92544B5BBD /* NotificationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 387EC7927BAB4C1FD7897723 /* NotificationController.swift */; };
 		289E462AE1482F4FDAD061F3 /* iCareApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A54937F6A82449F73BD16E27 /* iCareApp.swift */; };
 		28D1AAA75F2EDAD2639A8B86 /* FocusFilterState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF60C34EEC5B053765CB3492 /* FocusFilterState.swift */; };
+		31A791D0E8EA9DF28CBBE054 /* ICareSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD171CF0B9F7BCAFF6ECCFCD /* ICareSpacing.swift */; };
 		330D2FE21E3C929C2076DBC6 /* NotificationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A33D65E8394C14E383CC2C /* NotificationCoordinator.swift */; };
 		35FAB7D647F1F7FD87EA84EB /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7952430C774F916C8C36506 /* SecondaryButton.swift */; };
+		37431EDD8BA76F6C8F902E10 /* Communicator in Frameworks */ = {isa = PBXBuildFile; productRef = AAD873DA970A4249BA40ECA9 /* Communicator */; };
 		377552FA243DD047372021B5 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFE0B732DD398C3158428AD /* PrimaryButton.swift */; };
+		3B6E20F65A7D7B7B90F82274 /* NextBreakWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40E59728ABC2070485E817C /* NextBreakWidget.swift */; };
 		3C284B77491B25299FA24FE4 /* iCareWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861ED7BC5F7EB566B4922A80 /* iCareWatchApp.swift */; };
 		424B972520028284D719CCC4 /* ICareRemindersFocusFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC9C00E285BAB3949F5EBA6E /* ICareRemindersFocusFilter.swift */; };
 		43184E1426CCB37FD53FB3D7 /* DailySummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DEA62E084AF2125845E9E4 /* DailySummary.swift */; };
 		43CDCC110EFE5713CBDBB74A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D7334BA6C6CD39A3EDA7127E /* Assets.xcassets */; };
-		46B5B00400000000000000B1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D7334BA6C6CD39A3EDA7127E /* Assets.xcassets */; };
 		4A8083D1ACE8413955ACAE61 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4ABFCF98D21AF4F6A452614 /* AppState.swift */; };
 		4C2E0CC931A22DC9021DF955 /* ReminderSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D07CF6C265CF285039ADE0B /* ReminderSettings.swift */; };
 		547D663AA1AE28D3CB0248E0 /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7952430C774F916C8C36506 /* SecondaryButton.swift */; };
@@ -35,26 +39,32 @@
 		67500376DBA01CF6CAE4E38D /* HomeBlockedContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFEFA464D3FC1BB70F67FD1 /* HomeBlockedContent.swift */; };
 		6B9380A0C3A875A37B0A81E1 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4886AFB730E25381DBD74B7D /* HistoryView.swift */; };
 		6DC29312B491106E73C4D3DC /* ProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFD686EE6652D174FEA2C26 /* ProgressRing.swift */; };
+		71A5CDDBCC593326591B2CAA /* iCareWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9B566CD4E95DB27F6B30D399 /* iCareWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		79D5372621257B750CC2AB82 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F7407D49EA8F245F514655 /* WidgetSnapshot.swift */; };
 		8226DE7CB5AA10E79F6912E5 /* BreakRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D943DE01A99B8F3B91ADA1 /* BreakRecord.swift */; };
 		829FFB43CE2DB0305865220E /* FocusModeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29BF9C32032E81B9812F4B93 /* FocusModeStep.swift */; };
 		83A88233E1FFB4BCBC005D76 /* ReminderEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667D9374A607D1642D0FEC14 /* ReminderEngine.swift */; };
+		83D9DB2B7B0D2428995E2DB1 /* ICareColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E8BA8665DA578F54EC0C2A /* ICareColors.swift */; };
 		844674E6F227162F8ACAB6AD /* NotificationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A33D65E8394C14E383CC2C /* NotificationCoordinator.swift */; };
+		8630E599F17777C72D444F16 /* SyncState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E14B2986A4FD7F9FE77FA1 /* SyncState.swift */; };
 		89FCF0550BFC830F945AD9E9 /* CountdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35EB07F7E2505EB639F99D9B /* CountdownView.swift */; };
 		8E703B455B3B6E4FBD6C677E /* ICareColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E8BA8665DA578F54EC0C2A /* ICareColors.swift */; };
+		986FA2324D68E862DAAD36A0 /* Communicator in Frameworks */ = {isa = PBXBuildFile; productRef = 79BB5AC6511FD4EFED8624E8 /* Communicator */; };
+		99F6C6303C1BA711E3208C7A /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F7407D49EA8F245F514655 /* WidgetSnapshot.swift */; };
 		9BD378C651977D7BD5D242AA /* ReminderEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667D9374A607D1642D0FEC14 /* ReminderEngine.swift */; };
 		9F1C4681345CF79D6CC35BE2 /* CompletionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E390A8DA5711BE59BBDAF828 /* CompletionTracker.swift */; };
 		A05B5CE21B9D04E163F10FD3 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFE0B732DD398C3158428AD /* PrimaryButton.swift */; };
-		A1B2C3D4E5F6078901234567 /* SyncState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7890ABC1234 /* SyncState.swift */; };
 		A645D4030809D3AC45434646 /* HomeActiveContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6E5DB240D21C337D7FB78E8 /* HomeActiveContent.swift */; };
 		AC0C237928585059A36DF112 /* WatchNotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83BA87B5E422DD5EE15DE306 /* WatchNotificationView.swift */; };
 		AC15CEA72AE608C205023B7A /* iCareWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = D059A8DECF7F44B726BD8053 /* iCareWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AE81F62DAED24F9CE7D74F89 /* NextBreakWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A772E5832F4CC74D128E1D54 /* NextBreakWidgetView.swift */; };
 		AF07D90DECF481D9BC4BF2A4 /* FocusFilterState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF60C34EEC5B053765CB3492 /* FocusFilterState.swift */; };
-		B1C2D3E4F5A6078901234568 /* SyncState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7890ABC1234 /* SyncState.swift */; };
 		BAB818FB357920AFC3F2ED80 /* HomeInactiveContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFC6025C2E6D026BF5C9100D /* HomeInactiveContent.swift */; };
 		BBBDC593912D1E4D93E8029E /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4DA86464644B22D6DDEC9A3 /* WatchSyncManager.swift */; };
 		BC94BE8ED90E217B4DAF5E4E /* WelcomeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB3AB4D9B0DCA29B4392D73 /* WelcomeStep.swift */; };
 		BCA8879B4025DE2A3A8F839A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D7334BA6C6CD39A3EDA7127E /* Assets.xcassets */; };
 		C0D40E81FA7C499DD64270C8 /* HomePausedContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCCE58EA64EBDCC7300F3E8C /* HomePausedContent.swift */; };
+		C31CA6C6813234057B5D4CCC /* StartBreakIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450ABCDA54645750BE5D4866 /* StartBreakIntent.swift */; };
 		CD71E02B9288BC6B8765C38A /* ICareAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628CC728193114C990C507AF /* ICareAnimation.swift */; };
 		D1F5E50002282D85B13694A5 /* OnboardingComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A616E980CC699A986BF3C7E /* OnboardingComponents.swift */; };
 		D805231D98EB2B48101E881B /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4DA86464644B22D6DDEC9A3 /* WatchSyncManager.swift */; };
@@ -73,11 +83,17 @@
 		FC787C06B41561077CEF8EFC /* ICareSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD171CF0B9F7BCAFF6ECCFCD /* ICareSpacing.swift */; };
 		FD8DACF98F3DA06C35E67C47 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B512D1DA3065853F090632E4 /* RootView.swift */; };
 		FE104C0EE25F1DC93DA55DB5 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF6D1362B847D606EEC8584 /* SettingsView.swift */; };
-		46A4B01E2F766CD500D603F3 /* Communicator in Frameworks */ = {isa = PBXBuildFile; productRef = 46A4A81E2F766CD500D603F3 /* Communicator */; };
-		46A4B01F2F766CD500D603F4 /* Communicator in Frameworks */ = {isa = PBXBuildFile; productRef = 46A4A81F2F766CD500D603F4 /* Communicator */; };
+		FF1510812DBE07575C1EBCFE /* StartBreakIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450ABCDA54645750BE5D4866 /* StartBreakIntent.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		26F220C90B946C6619FF052E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 60CA1A0164DBF779B2DA3D0F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 010439B05B3A2424A1AF4D17;
+			remoteInfo = iCareWidget;
+		};
 		77E318F37421DED3115539BA /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 60CA1A0164DBF779B2DA3D0F /* Project object */;
@@ -99,16 +115,29 @@
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FE4B04A8E2B703483047AA73 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				71A5CDDBCC593326591B2CAA /* iCareWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0FB6C31DFF0DF82B2DFFD32A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		11F7407D49EA8F245F514655 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		1A06B8F84DE4C357CA9459E9 /* ICareTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICareTypography.swift; sourceTree = "<group>"; };
 		220C365005D1CFD9C340B276 /* WatchCountdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCountdownView.swift; sourceTree = "<group>"; };
 		29BF9C32032E81B9812F4B93 /* FocusModeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusModeStep.swift; sourceTree = "<group>"; };
 		2DFD686EE6652D174FEA2C26 /* ProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRing.swift; sourceTree = "<group>"; };
 		35EB07F7E2505EB639F99D9B /* CountdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownView.swift; sourceTree = "<group>"; };
 		387EC7927BAB4C1FD7897723 /* NotificationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationController.swift; sourceTree = "<group>"; };
+		450ABCDA54645750BE5D4866 /* StartBreakIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartBreakIntent.swift; sourceTree = "<group>"; };
 		4853456B0BAC8823BAD9A0C8 /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
 		4886AFB730E25381DBD74B7D /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		4D680B8B17BC62A483276C83 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -123,9 +152,12 @@
 		7ADBC013510DD387EEA1B02F /* NotificationStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationStep.swift; sourceTree = "<group>"; };
 		83BA87B5E422DD5EE15DE306 /* WatchNotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchNotificationView.swift; sourceTree = "<group>"; };
 		861ED7BC5F7EB566B4922A80 /* iCareWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iCareWatchApp.swift; sourceTree = "<group>"; };
+		86E14B2986A4FD7F9FE77FA1 /* SyncState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncState.swift; sourceTree = "<group>"; };
 		8DF6D1362B847D606EEC8584 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		9B566CD4E95DB27F6B30D399 /* iCareWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = iCareWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9D07CF6C265CF285039ADE0B /* ReminderSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSettings.swift; sourceTree = "<group>"; };
 		A54937F6A82449F73BD16E27 /* iCareApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iCareApp.swift; sourceTree = "<group>"; };
+		A772E5832F4CC74D128E1D54 /* NextBreakWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextBreakWidgetView.swift; sourceTree = "<group>"; };
 		ADB4DACB141E85C03D6B012C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AF60C34EEC5B053765CB3492 /* FocusFilterState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusFilterState.swift; sourceTree = "<group>"; };
 		AFC6025C2E6D026BF5C9100D /* HomeInactiveContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInactiveContent.swift; sourceTree = "<group>"; };
@@ -133,12 +165,14 @@
 		BC09812B917956EC37A0B037 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 		BCCE58EA64EBDCC7300F3E8C /* HomePausedContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePausedContent.swift; sourceTree = "<group>"; };
 		BD171CF0B9F7BCAFF6ECCFCD /* ICareSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICareSpacing.swift; sourceTree = "<group>"; };
+		C40E59728ABC2070485E817C /* NextBreakWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextBreakWidget.swift; sourceTree = "<group>"; };
 		C6E8BA8665DA578F54EC0C2A /* ICareColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICareColors.swift; sourceTree = "<group>"; };
 		C7952430C774F916C8C36506 /* SecondaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryButton.swift; sourceTree = "<group>"; };
 		CEFEFA464D3FC1BB70F67FD1 /* HomeBlockedContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeBlockedContent.swift; sourceTree = "<group>"; };
 		D0145D65645BB651C67B6A06 /* WatchHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHomeView.swift; sourceTree = "<group>"; };
 		D059A8DECF7F44B726BD8053 /* iCareWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iCareWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D7334BA6C6CD39A3EDA7127E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DB7F54A41FD9652D52941C78 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DCB3AB4D9B0DCA29B4392D73 /* WelcomeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeStep.swift; sourceTree = "<group>"; };
 		DDDC0ED373BEBFAC5B4823DB /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
 		E390A8DA5711BE59BBDAF828 /* CompletionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionTracker.swift; sourceTree = "<group>"; };
@@ -146,25 +180,24 @@
 		E6DEA62E084AF2125845E9E4 /* DailySummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailySummary.swift; sourceTree = "<group>"; };
 		E6E5DB240D21C337D7FB78E8 /* HomeActiveContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeActiveContent.swift; sourceTree = "<group>"; };
 		E7664DF05CB1748734ED54C6 /* iCare.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iCare.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		F1A2B3C4D5E6F7890ABC1234 /* SyncState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncState.swift; sourceTree = "<group>"; };
 		F4ABFCF98D21AF4F6A452614 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		FC9C00E285BAB3949F5EBA6E /* ICareRemindersFocusFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICareRemindersFocusFilter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		46A4C01E2F766CD500D603F3 /* Frameworks */ = {
+		0A49440C1A1505DC7C3C0BFE /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				46A4B01E2F766CD500D603F3 /* Communicator in Frameworks */,
+				37431EDD8BA76F6C8F902E10 /* Communicator in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		46A4C01F2F766CD500D603F4 /* Frameworks */ = {
+		B61D09257BBB2A6755B1801F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				46A4B01F2F766CD500D603F4 /* Communicator in Frameworks */,
+				986FA2324D68E862DAAD36A0 /* Communicator in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -177,6 +210,16 @@
 				8DF6D1362B847D606EEC8584 /* SettingsView.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		106FBF87AEB924529ADDCC68 /* iCareWidget */ = {
+			isa = PBXGroup;
+			children = (
+				DB7F54A41FD9652D52941C78 /* Info.plist */,
+				C40E59728ABC2070485E817C /* NextBreakWidget.swift */,
+				A772E5832F4CC74D128E1D54 /* NextBreakWidgetView.swift */,
+			);
+			path = iCareWidget;
 			sourceTree = "<group>";
 		};
 		16A01B009796ED147E710C78 /* App */ = {
@@ -194,7 +237,6 @@
 				AFEF476318E3787F7E8C7F20 /* App */,
 				5AC65E337802E41D44AF1400 /* Features */,
 				849A1C286688148A96E2BB9E /* Intents */,
-				46B5C00100000000000000C1 /* Models */,
 			);
 			path = iCare;
 			sourceTree = "<group>";
@@ -233,13 +275,6 @@
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
-		46B5C00100000000000000C1 /* Models */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
 		506C36D74F1B37AC45F360FB /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -268,6 +303,7 @@
 			children = (
 				E7664DF05CB1748734ED54C6 /* iCare.app */,
 				D059A8DECF7F44B726BD8053 /* iCareWatch.app */,
+				9B566CD4E95DB27F6B30D399 /* iCareWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -302,6 +338,7 @@
 			isa = PBXGroup;
 			children = (
 				FC9C00E285BAB3949F5EBA6E /* ICareRemindersFocusFilter.swift */,
+				450ABCDA54645750BE5D4866 /* StartBreakIntent.swift */,
 			);
 			path = Intents;
 			sourceTree = "<group>";
@@ -311,6 +348,7 @@
 			children = (
 				1DE2DDA84C4A14A1E4205845 /* iCare */,
 				AAF6FADF5E55DCCCC8F9245B /* iCareWatch */,
+				106FBF87AEB924529ADDCC68 /* iCareWidget */,
 				EF59379F0B76B318E9CD5B75 /* Shared */,
 				6022E3D0BAC41BD8E80E1461 /* Products */,
 			);
@@ -337,7 +375,8 @@
 				AF60C34EEC5B053765CB3492 /* FocusFilterState.swift */,
 				76011611D99AD47F9A474500 /* ReminderRuntimeState.swift */,
 				9D07CF6C265CF285039ADE0B /* ReminderSettings.swift */,
-				F1A2B3C4D5E6F7890ABC1234 /* SyncState.swift */,
+				86E14B2986A4FD7F9FE77FA1 /* SyncState.swift */,
+				11F7407D49EA8F245F514655 /* WidgetSnapshot.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -400,16 +439,40 @@
 			path = History;
 			sourceTree = "<group>";
 		};
+		"TEMP_B9F3A034-41D2-4EC4-9916-D7015A14CDDB" /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		010439B05B3A2424A1AF4D17 /* iCareWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10E50865E142DA10BF744AE6 /* Build configuration list for PBXNativeTarget "iCareWidget" */;
+			buildPhases = (
+				F97BF5C506391FB133B6DE4F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iCareWidget;
+			packageProductDependencies = (
+			);
+			productName = iCareWidget;
+			productReference = 9B566CD4E95DB27F6B30D399 /* iCareWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		BF4E08618DA20822D583DAAA /* iCareWatch */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8446EEAB6DDF2AB8A94AC016 /* Build configuration list for PBXNativeTarget "iCareWatch" */;
 			buildPhases = (
 				0C5C5D7EA6D2994B43C05A2C /* Sources */,
-				46A4C01F2F766CD500D603F4 /* Frameworks */,
 				98BF883C65B646FBED7BD5B8 /* Resources */,
+				B61D09257BBB2A6755B1801F /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -417,7 +480,7 @@
 			);
 			name = iCareWatch;
 			packageProductDependencies = (
-				46A4A81F2F766CD500D603F4 /* Communicator */,
+				79BB5AC6511FD4EFED8624E8 /* Communicator */,
 			);
 			productName = iCareWatch;
 			productReference = D059A8DECF7F44B726BD8053 /* iCareWatch.app */;
@@ -428,18 +491,20 @@
 			buildConfigurationList = 84F60D26240D17E053275C2E /* Build configuration list for PBXNativeTarget "iCare" */;
 			buildPhases = (
 				3A90B950AB333114204E68BC /* Sources */,
-				46A4C01E2F766CD500D603F3 /* Frameworks */,
 				C7DF32C7E74B11939B058678 /* Resources */,
+				0A49440C1A1505DC7C3C0BFE /* Frameworks */,
+				FE4B04A8E2B703483047AA73 /* Embed Foundation Extensions */,
 				6419936010D19B6D1852D673 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				48863E2309A96226A0C09740 /* PBXTargetDependency */,
+				F953329855724622526948A1 /* PBXTargetDependency */,
 			);
 			name = iCare;
 			packageProductDependencies = (
-				46A4A81E2F766CD500D603F3 /* Communicator */,
+				AAD873DA970A4249BA40ECA9 /* Communicator */,
 			);
 			productName = iCare;
 			productReference = E7664DF05CB1748734ED54C6 /* iCare.app */;
@@ -454,6 +519,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
+					010439B05B3A2424A1AF4D17 = {
+						DevelopmentTeam = 3BGHPQ6C3H;
+						ProvisioningStyle = Automatic;
+					};
 					BF4E08618DA20822D583DAAA = {
 						DevelopmentTeam = 3BGHPQ6C3H;
 						ProvisioningStyle = Automatic;
@@ -474,7 +543,7 @@
 			mainGroup = 8B9927E01DDC3427AC004E66;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				46A4A81D2F766CD400D603F2 /* XCRemoteSwiftPackageReference "Communicator" */,
+				7692AE5D93FB4D7662AF5D91 /* XCRemoteSwiftPackageReference "Communicator" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6022E3D0BAC41BD8E80E1461 /* Products */;
@@ -483,6 +552,7 @@
 			targets = (
 				EA38EE2E38F6E4557D32FFF6 /* iCare */,
 				BF4E08618DA20822D583DAAA /* iCareWatch */,
+				010439B05B3A2424A1AF4D17 /* iCareWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -530,11 +600,12 @@
 				35FAB7D647F1F7FD87EA84EB /* SecondaryButton.swift in Sources */,
 				DC6C673EB3D09C64CA29548D /* SettingsStore.swift in Sources */,
 				0392EFA232D4AEFA7C3DC39F /* StatusBadge.swift in Sources */,
+				032293D9C009BE404BB8158A /* SyncState.swift in Sources */,
 				EB531488C79832F6EC689B10 /* WatchCountdownView.swift in Sources */,
 				F784B5681DDD03CAB28EDE15 /* WatchHomeView.swift in Sources */,
 				AC0C237928585059A36DF112 /* WatchNotificationView.swift in Sources */,
-				A1B2C3D4E5F6078901234567 /* SyncState.swift in Sources */,
 				BBBDC593912D1E4D93E8029E /* WatchSyncManager.swift in Sources */,
+				99F6C6303C1BA711E3208C7A /* WidgetSnapshot.swift in Sources */,
 				3C284B77491B25299FA24FE4 /* iCareWatchApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -575,11 +646,26 @@
 				547D663AA1AE28D3CB0248E0 /* SecondaryButton.swift in Sources */,
 				02E175EF8253498B976A00EC /* SettingsStore.swift in Sources */,
 				FE104C0EE25F1DC93DA55DB5 /* SettingsView.swift in Sources */,
+				C31CA6C6813234057B5D4CCC /* StartBreakIntent.swift in Sources */,
 				5AEB7D253377EE49285C5287 /* StatusBadge.swift in Sources */,
-				B1C2D3E4F5A6078901234568 /* SyncState.swift in Sources */,
+				8630E599F17777C72D444F16 /* SyncState.swift in Sources */,
 				D805231D98EB2B48101E881B /* WatchSyncManager.swift in Sources */,
 				BC94BE8ED90E217B4DAF5E4E /* WelcomeStep.swift in Sources */,
+				0DAD117912897D4DA8342EBE /* WidgetSnapshot.swift in Sources */,
 				289E462AE1482F4FDAD061F3 /* iCareApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F97BF5C506391FB133B6DE4F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83D9DB2B7B0D2428995E2DB1 /* ICareColors.swift in Sources */,
+				31A791D0E8EA9DF28CBBE054 /* ICareSpacing.swift in Sources */,
+				3B6E20F65A7D7B7B90F82274 /* NextBreakWidget.swift in Sources */,
+				AE81F62DAED24F9CE7D74F89 /* NextBreakWidgetView.swift in Sources */,
+				FF1510812DBE07575C1EBCFE /* StartBreakIntent.swift in Sources */,
+				79D5372621257B750CC2AB82 /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -590,6 +676,11 @@
 			isa = PBXTargetDependency;
 			target = BF4E08618DA20822D583DAAA /* iCareWatch */;
 			targetProxy = 77E318F37421DED3115539BA /* PBXContainerItemProxy */;
+		};
+		F953329855724622526948A1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 010439B05B3A2424A1AF4D17 /* iCareWidget */;
+			targetProxy = 26F220C90B946C6619FF052E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -621,6 +712,21 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		2C1F780F65F7D8E43CC8B925 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = iCareWidget/iCareWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iCareWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.icareeye.app.widget;
+				PRODUCT_NAME = iCareWidget;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGET_EXTENSION";
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -660,6 +766,21 @@
 				PRODUCT_NAME = iCare;
 				SDKROOT = iphoneos;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AECC9CA84BE4B01EAAA3E299 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = iCareWidget/iCareWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iCareWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.icareeye.app.widget;
+				PRODUCT_NAME = iCareWidget;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) WIDGET_EXTENSION";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -798,6 +919,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		10E50865E142DA10BF744AE6 /* Build configuration list for PBXNativeTarget "iCareWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C1F780F65F7D8E43CC8B925 /* Debug */,
+				AECC9CA84BE4B01EAAA3E299 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		1182F81EC5124DFBEAA36A47 /* Build configuration list for PBXProject "iCare" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -828,7 +958,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		46A4A81D2F766CD400D603F2 /* XCRemoteSwiftPackageReference "Communicator" */ = {
+		7692AE5D93FB4D7662AF5D91 /* XCRemoteSwiftPackageReference "Communicator" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/KaneCheshire/Communicator";
 			requirement = {
@@ -839,14 +969,14 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		46A4A81E2F766CD500D603F3 /* Communicator */ = {
+		79BB5AC6511FD4EFED8624E8 /* Communicator */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 46A4A81D2F766CD400D603F2 /* XCRemoteSwiftPackageReference "Communicator" */;
+			package = 7692AE5D93FB4D7662AF5D91 /* XCRemoteSwiftPackageReference "Communicator" */;
 			productName = Communicator;
 		};
-		46A4A81F2F766CD500D603F4 /* Communicator */ = {
+		AAD873DA970A4249BA40ECA9 /* Communicator */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 46A4A81D2F766CD400D603F2 /* XCRemoteSwiftPackageReference "Communicator" */;
+			package = 7692AE5D93FB4D7662AF5D91 /* XCRemoteSwiftPackageReference "Communicator" */;
 			productName = Communicator;
 		};
 /* End XCSwiftPackageProductDependency section */

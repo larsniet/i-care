@@ -3,5 +3,5 @@ git_url(ENV["MATCH_REPO"])
 storage_mode "git"
 type "appstore"
 
-app_identifier ["com.icareeye.app", "com.icareeye.app.watchkitapp"]
+app_identifier ["com.icareeye.app", "com.icareeye.app.watchkitapp", "com.icareeye.app.widget"]
 team_id "3BGHPQ6C3H"

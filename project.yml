@@ -44,7 +44,32 @@ targets:
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
     dependencies:
       - target: iCareWatch
+      - target: iCareWidget
       - package: Communicator
+
+  iCareWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget:
+      iOS: "17.0"
+    sources:
+      - path: iCareWidget
+        excludes:
+          - "**/*.entitlements"
+      - path: iCare/Intents/StartBreakIntent.swift
+      - path: Shared/Models/WidgetSnapshot.swift
+      - path: Shared/DesignSystem/ICareColors.swift
+      - path: Shared/DesignSystem/ICareSpacing.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.icareeye.app.widget
+        INFOPLIST_FILE: iCareWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: iCareWidget/iCareWidget.entitlements
+        PRODUCT_NAME: iCareWidget
+        GENERATE_INFOPLIST_FILE: false
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET_EXTENSION"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
 
   iCareWatch:
     type: application
