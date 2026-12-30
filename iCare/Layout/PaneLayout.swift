@@ -19,9 +19,11 @@ struct PaneLayout: Equatable {
     init() {}
 
     init(size: CGSize, insets: EdgeInsets) {
+        // Whole points: a pane that is a fraction too narrow for its text makes the window measure
+        // a fraction wider, which would change the pane again, without end.
         let window = CGSize(
-            width: size.width + insets.leading + insets.trailing,
-            height: size.height + insets.top + insets.bottom
+            width: (size.width + insets.leading + insets.trailing).rounded(),
+            height: (size.height + insets.top + insets.bottom).rounded()
         )
         isWide = size.width >= 640 && size.width > size.height * 1.2
         isShort = size.height < 700
