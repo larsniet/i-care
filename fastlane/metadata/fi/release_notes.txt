@@ -1,3 +1,5 @@
+Korjattu: muistutukset eivät enää lopu kokonaan, jos niihin ei vastata muutamaan päivään.
+
 Kymmenen suoritetun tauon jälkeen iCare voi nyt pyytää sinulta arviota.
 
 Muuta uutta versiosta 1.2 alkaen:

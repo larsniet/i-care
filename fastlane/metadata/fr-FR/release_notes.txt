@@ -1,3 +1,5 @@
+Corrigé : les rappels ne s'arrêtent plus définitivement après quelques jours sans réponse.
+
 Après dix pauses terminées, iCare peut désormais vous demander une note.
 
 Aussi nouveau depuis la version 1.2 :

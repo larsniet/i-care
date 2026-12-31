@@ -1,3 +1,5 @@
+Risolto: i promemoria non si fermano più del tutto dopo qualche giorno senza risposta.
+
 Dopo dieci pause completate, iCare ora può chiederti una valutazione.
 
 Altre novità dalla versione 1.2:

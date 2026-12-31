@@ -1,3 +1,5 @@
+Javítva: az emlékeztetők már nem állnak le végleg néhány nap válasz nélkül.
+
 Tíz befejezett szünet után az iCare mostantól értékelést kérhet tőled.
 
 További újdonságok az 1.2-es verzió óta:

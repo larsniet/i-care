@@ -1,3 +1,5 @@
+Fixed: reminders no longer stop for good after a few days without a response.
+
 After ten finished breaks, iCare may now ask you for a rating.
 
 Also new since version 1.2:

@@ -1,3 +1,5 @@
+Diperbaiki: pengingat tidak lagi berhenti selamanya setelah beberapa hari tanpa respons.
+
 Setelah sepuluh istirahat selesai, iCare kini dapat meminta penilaian dari Anda.
 
 Juga baru sejak versi 1.2:
