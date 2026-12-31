@@ -1,3 +1,5 @@
+Opgelost: herinneringen stoppen niet meer voorgoed als je een paar dagen niet reageert.
+
 Na tien voltooide pauzes kan iCare je nu om een beoordeling vragen.
 
 Ook nieuw sinds versie 1.2:

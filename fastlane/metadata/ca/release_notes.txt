@@ -1,3 +1,5 @@
+Corregit: els recordatoris ja no s'aturen del tot després d'uns dies sense resposta.
+
 Després de deu descansos completats, iCare ara et pot demanar una valoració.
 
 També nou des de la versió 1.2:

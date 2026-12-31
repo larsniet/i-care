@@ -1,3 +1,5 @@
+Corrigido: os lembretes já não param de vez após alguns dias sem resposta.
+
 Após dez pausas concluídas, o iCare pode agora pedir uma avaliação.
 
 Também novo desde a versão 1.2:

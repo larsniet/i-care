@@ -1,3 +1,5 @@
+Naprawiono: przypomnienia nie znikają już na dobre po kilku dniach bez reakcji.
+
 Po dziesięciu ukończonych przerwach iCare może teraz poprosić Cię o ocenę.
 
 Inne nowości od wersji 1.2:

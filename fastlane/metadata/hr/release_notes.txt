@@ -1,3 +1,5 @@
+Ispravljeno: podsjetnici se više ne zaustavljaju zauvijek nakon nekoliko dana bez odgovora.
+
 Nakon deset dovršenih odmora iCare vas sada može zamoliti za ocjenu.
 
 Također novo od verzije 1.2:

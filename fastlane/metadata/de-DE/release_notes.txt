@@ -1,3 +1,5 @@
+Behoben: Erinnerungen hören nicht mehr endgültig auf, wenn du ein paar Tage nicht reagierst.
+
 Nach zehn abgeschlossenen Pausen kann iCare dich jetzt um eine Bewertung bitten.
 
 Ebenfalls neu seit Version 1.2:

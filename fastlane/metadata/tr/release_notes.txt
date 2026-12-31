@@ -1,3 +1,5 @@
+Düzeltildi: hatırlatıcılar birkaç gün yanıt verilmediğinde artık tamamen durmuyor.
+
 On molayı tamamladıktan sonra iCare artık sizden puan isteyebilir.
 
 1.2 sürümünden bu yana diğer yenilikler:

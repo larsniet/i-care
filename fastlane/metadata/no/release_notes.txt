@@ -1,3 +1,5 @@
+Rettet: påminnelser stopper ikke lenger for godt etter noen dager uten svar.
+
 Etter ti fullførte pauser kan iCare nå be deg om en vurdering.
 
 Også nytt siden versjon 1.2:

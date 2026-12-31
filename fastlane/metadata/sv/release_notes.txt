@@ -1,3 +1,5 @@
+Åtgärdat: påminnelser slutar inte längre helt efter några dagar utan svar.
+
 Efter tio avslutade pauser kan iCare nu be dig om ett betyg.
 
 Också nytt sedan version 1.2:

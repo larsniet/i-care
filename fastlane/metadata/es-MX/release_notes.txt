@@ -1,3 +1,5 @@
+Corregido: los recordatorios ya no se detienen para siempre después de unos días sin respuesta.
+
 Después de diez descansos completados, iCare ahora puede pedirte una calificación.
 
 También nuevo desde la versión 1.2:
