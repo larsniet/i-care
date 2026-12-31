@@ -2,7 +2,12 @@ import Foundation
 
 enum ReminderEngine {
 
-    static let maxBatchSize = 50
+    /// iOS keeps up to 64 pending notifications per app. These two together leave room
+    /// for the one that announces the end of a break.
+    static let maxBatchSize = 40
+    /// Mornings that still get one reminder after the regular ones run out, because
+    /// nothing can schedule more until someone responds or opens iCare.
+    static let maxMornings = 22
     /// Reminders in a row that may go unanswered with "quiet when ignored" on.
     static let ignoredLimit = 2
 
@@ -16,10 +21,11 @@ enum ReminderEngine {
         upcomingReminderDates(after: referenceDate, settings: settings, limit: 1).first
     }
 
-    /// Computes up to `limit` upcoming reminder dates, for batch scheduling.
-    /// iOS allows up to 64 pending notifications per app.
+    /// Computes up to `limit` upcoming reminder dates, for batch scheduling. Looks up to
+    /// 7 days past `referenceDate`, or past `now` when that is later.
     static func upcomingReminderDates(
         after referenceDate: Date = Date(),
+        now: Date = .distantPast,
         settings: ReminderSettings,
         limit: Int = maxBatchSize
     ) -> [Date] {
@@ -27,7 +33,7 @@ enum ReminderEngine {
 
         let calendar = Calendar.current
         let interval = TimeInterval(settings.reminderIntervalMinutes * 60)
-        let searchLimit = calendar.date(byAdding: .day, value: 7, to: referenceDate)!
+        let searchLimit = calendar.date(byAdding: .day, value: 7, to: max(referenceDate, now))!
 
         var results: [Date] = []
         var candidate = referenceDate.addingTimeInterval(interval)
@@ -77,15 +83,17 @@ enum ReminderEngine {
         return results
     }
 
-    /// The reminders to deliver from `first` on, `first` included. With "quiet when
-    /// ignored" on, each run of reminders stops after `ignoredLimit`; a run ends at a gap
-    /// such as the night, so the next active day starts again by itself.
-    static func deliveredReminderDates(from first: Date, settings: ReminderSettings) -> [Date] {
-        guard settings.quietWhenIgnored else {
-            return [first] + upcomingReminderDates(after: first, settings: settings, limit: maxBatchSize - 1)
-        }
-        // Look at every reminder in the engine's 7-day range, since most are left out.
-        let all = [first] + upcomingReminderDates(after: first, settings: settings, limit: .max)
+    /// The reminders still to deliver after `now`, in the series that starts at `first`.
+    /// With "quiet when ignored" on, each run of reminders stops after `ignoredLimit`; a run
+    /// ends at a gap such as the night, so the next active day starts again by itself.
+    /// After the regular reminders, one each morning follows for `maxMornings` days.
+    static func deliveredReminderDates(
+        from first: Date,
+        after now: Date = .distantPast,
+        settings: ReminderSettings
+    ) -> [Date] {
+        // The whole range, since the ones before `now` are left out, and most in quiet mode.
+        let all = [first] + upcomingReminderDates(after: first, now: now, settings: settings, limit: .max)
         let gap = TimeInterval(settings.reminderIntervalMinutes * 60) * 1.5
         var result: [Date] = []
         var previous: Date?
@@ -94,9 +102,13 @@ enum ReminderEngine {
             if let previous, date.timeIntervalSince(previous) > gap { countInRun = 0 }
             previous = date
             countInRun += 1
-            if countInRun <= ignoredLimit { result.append(date) }
+            if date > now, !settings.quietWhenIgnored || countInRun <= ignoredLimit { result.append(date) }
         }
-        return Array(result.prefix(maxBatchSize))
+        result = Array(result.prefix(maxBatchSize))
+
+        // Without active hours there is no new day to start: quiet means until iCare is opened.
+        guard let last = result.last, settings.activeHoursEnabled || !settings.quietWhenIgnored else { return result }
+        return result + mornings(after: last, settings: settings)
     }
 
     /// Whether reminders have gone quiet at `date`, after the one due at `due` and the
@@ -118,6 +130,19 @@ enum ReminderEngine {
     }
 
     // MARK: - Private
+
+    /// The start of each of the next `maxMornings` active days after `date`.
+    private static func mornings(after date: Date, settings: ReminderSettings) -> [Date] {
+        let calendar = Calendar.current
+        var result: [Date] = []
+        var morning = date
+        while result.count < maxMornings {
+            morning = nextActiveStart(after: morning, settings: settings, calendar: calendar)
+            let weekday = calendar.component(.weekday, from: morning)
+            if !settings.weekdaysOnly || (weekday != 1 && weekday != 7) { result.append(morning) }
+        }
+        return result
+    }
 
     private static func nextActiveStart(
         after date: Date,
