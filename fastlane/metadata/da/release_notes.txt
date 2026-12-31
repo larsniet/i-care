@@ -1,3 +1,7 @@
+Efter ti gennemførte pauser kan iCare nu bede dig om en bedømmelse.
+
+Også nyt siden version 1.2:
+
 iCare taler nu dansk og 33 andre sprog på iPhone, iPad, Apple Watch og i widgetten.
 
 • Nye widgets til hjemmeskærmen og låseskærmen: Se din næste pause, og start den med et tryk

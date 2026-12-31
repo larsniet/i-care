@@ -1,7 +1,10 @@
+import StoreKit
 import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var appState: AppState
+    @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab = 0
     @State private var showCountdown = false
     @State private var bottomStackHeight: CGFloat = 180
@@ -31,7 +34,7 @@ struct HomeView: View {
                 .tag(2)
         }
         .tint(ICareColors.brand)
-        .fullScreenCover(isPresented: $showCountdown) {
+        .fullScreenCover(isPresented: $showCountdown, onDismiss: askForRating) {
             CountdownView()
                 .environmentObject(appState)
         }
@@ -45,6 +48,16 @@ struct HomeView: View {
                 break
             }
         }
+    }
+
+    /// Right after a finished break is the one moment that doesn't interrupt anything.
+    /// iOS decides whether the request really appears, at most three times a year.
+    private func askForRating() {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        // A break can also run out with nobody looking.
+        guard scenePhase == .active, CompletionTracker.shouldAskForRating(version: version) else { return }
+        CompletionTracker.markAskedForRating(version: version)
+        requestReview()
     }
 
     // MARK: - Focus Tab
