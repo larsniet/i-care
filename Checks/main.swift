@@ -106,8 +106,35 @@ var quietAnytime = quiet
 quietAnytime.activeHoursEnabled = false
 check(ReminderEngine.deliveredReminderDates(from: at(10, 0), settings: quietAnytime) == [at(10, 0), at(10, 20)],
       "without active hours, quiet mode should stop until iCare is opened")
-check(ReminderEngine.deliveredReminderDates(from: at(10, 0), settings: settings).count == ReminderEngine.maxBatchSize,
-      "with the setting off, the full batch should be scheduled")
+
+// Ignored for days: after the regular reminders, one each morning keeps coming.
+/// Whether each day from `first` to `last` (October) has a reminder, and its time is right.
+func mornings(_ dates: [Date], _ first: Int, _ last: Int) -> Bool {
+    (first...last).allSatisfy { dates.contains(at(9, 0, day: $0)) }
+}
+let ignored = ReminderEngine.deliveredReminderDates(from: at(16, 40, day: 2), settings: settings) // a Friday
+check(mornings(ignored, 3, 22), "ignoring every reminder should still leave one each morning for weeks")
+check(ignored.filter { calendar.isDate($0, inSameDayAs: at(0, 0, day: 3)) }.count == 24, "the next day should have all its reminders")
+check(ignored.filter { calendar.isDate($0, inSameDayAs: at(0, 0, day: 12)) }.count == 1, "a later day should have only one")
+check(ignored == Array(Set(ignored)).sorted(), "reminders should be in order, without doubles")
+check(ignored.count <= 63, "iOS keeps 64 pending notifications, one of which announces the end of a break")
+let ignoredWeekdays = ReminderEngine.deliveredReminderDates(from: at(16, 40, day: 2), settings: weekdays)
+check(mornings(ignoredWeekdays, 5, 9) && mornings(ignoredWeekdays, 19, 23), "weekdays only should keep coming back on weekdays")
+check(ignoredWeekdays.allSatisfy { !calendar.isDateInWeekend($0) }, "weekdays only should stay quiet in the weekend")
+check(mornings(ReminderEngine.deliveredReminderDates(from: at(22, 0, day: 2), settings: anytime), 3, 20),
+      "without active hours, reminders should come back each morning too")
+check(mornings(ReminderEngine.deliveredReminderDates(from: at(16, 40, day: 2), settings: quiet), 3, 22),
+      "quiet mode should come back each morning for weeks")
+
+// Opening iCare after days away plans ahead from now, not from the break that was missed.
+for (days, mode) in [(3, settings), (12, settings), (12, anytime), (12, weekdays)] {
+    let now = at(10, 5, day: 2 + days)
+    guard !(mode.weekdaysOnly && calendar.isDateInWeekend(now)) else { continue }
+    let dates = ReminderEngine.deliveredReminderDates(from: at(16, 40, day: 2), after: now, settings: mode)
+    check(dates.first.map { $0 > now && $0 <= now.addingTimeInterval(20 * 60) } ?? false,
+          "after \(days) days away, the next reminder should be within 20 minutes")
+    check(dates.filter { $0 < now.addingTimeInterval(4 * 3600) }.count == 12, "after \(days) days away, all reminders should be back")
+}
 
 // Settings saved before a key existed must survive the update.
 var saved = try! JSONSerialization.jsonObject(with: JSONEncoder().encode(quiet)) as! [String: Any]

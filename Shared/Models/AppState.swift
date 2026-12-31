@@ -524,13 +524,12 @@ final class AppState: ObservableObject {
             guard let startedAt = state.phaseStartedAt else { return [] }
             let endsAt = startedAt.addingTimeInterval(Double(state.settings.breakDurationSeconds))
             guard let next = ReminderEngine.nextReminderDate(after: endsAt, settings: settings) else { return [] }
-            return ReminderEngine.deliveredReminderDates(from: next, settings: settings)
-                .filter { $0.timeIntervalSinceNow > 0 }
+            return ReminderEngine.deliveredReminderDates(from: next, after: Date(), settings: settings)
         case .awaitingBreak:
-            // Keep the follow-up reminders an unanswered break would get anyway.
+            // Keep the follow-up reminders an unanswered break would get anyway, counted
+            // from now: the break can be days old when iCare is opened again.
             guard let due = state.nextReminderAt else { return [] }
-            return ReminderEngine.deliveredReminderDates(from: due, settings: settings)
-                .filter { $0.timeIntervalSinceNow > 0 }
+            return ReminderEngine.deliveredReminderDates(from: due, after: Date(), settings: settings)
         case .work:
             guard let next = state.nextReminderAt, next.timeIntervalSinceNow > 0 else { return [] }
             return ReminderEngine.deliveredReminderDates(from: next, settings: settings)
