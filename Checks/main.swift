@@ -133,6 +133,27 @@ check(summary.completedBreakCount == 1, "only today's break should count, got \(
 check(CompletionTracker.loadTodayRecords().map(\.id) == ["new"], "today's records should exclude yesterday")
 UserDefaults.standard.removePersistentDomain(forName: domain)
 
+// Rating: only after enough finished breaks, right after one, and once per version.
+var rated = DailySummary()
+func take(_ count: Int, _ type: BreakCompletionType = .completed, from start: Int = 0) {
+    for i in start..<(start + count) {
+        CompletionTracker.recordBreak(id: "rating-\(i)", startedAt: Date(), type: type, device: .iphone, into: &rated)
+    }
+}
+take(CompletionTracker.breaksBeforeRating - 1)
+check(!CompletionTracker.shouldAskForRating(version: "1"), "one break too few should not ask for a rating")
+take(1, .skipped, from: 100)
+check(!CompletionTracker.shouldAskForRating(version: "1"), "skipped breaks should not count towards a rating")
+take(1, from: 200)
+check(CompletionTracker.shouldAskForRating(version: "1"), "enough finished breaks should ask for a rating")
+take(1, .skipped, from: 300)
+check(!CompletionTracker.shouldAskForRating(version: "1"), "a skipped break should not ask for a rating")
+take(1, from: 400)
+CompletionTracker.markAskedForRating(version: "1")
+check(!CompletionTracker.shouldAskForRating(version: "1"), "should ask only once per version")
+check(CompletionTracker.shouldAskForRating(version: "2"), "a new version may ask again")
+UserDefaults.standard.removePersistentDomain(forName: domain)
+
 if failures == 0 {
     print("ok [\(TimeZone.current.identifier)]")
 } else {

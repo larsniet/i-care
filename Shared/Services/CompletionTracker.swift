@@ -4,7 +4,9 @@ enum CompletionTracker {
 
     private static let summaryKey = "icare.daily_summary"
     private static let recordsKey = "icare.break_records"
+    private static let ratingVersionKey = "icare.rating_asked_version"
     private static let maxRecords = 50
+    static let breaksBeforeRating = 10
 
     private static var defaults: UserDefaults { .standard }
 
@@ -76,6 +78,21 @@ enum CompletionTracker {
         let summary = makeSummary(from: mergedToday)
         save(summary)
         return summary
+    }
+
+    // MARK: - Rating
+
+    /// Whether to ask for a rating now: someone just finished a break, has taken enough of
+    /// them to have an opinion, and hasn't been asked in this version yet.
+    static func shouldAskForRating(version: String) -> Bool {
+        let records = loadRecords()
+        return records.last?.completionType == .completed
+            && records.filter { $0.completionType == .completed }.count >= breaksBeforeRating
+            && defaults.string(forKey: ratingVersionKey) != version
+    }
+
+    static func markAskedForRating(version: String) {
+        defaults.set(version, forKey: ratingVersionKey)
     }
 
     // MARK: - Private
