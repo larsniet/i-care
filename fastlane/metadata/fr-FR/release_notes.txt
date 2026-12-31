@@ -1,3 +1,7 @@
+Après dix pauses terminées, iCare peut désormais vous demander une note.
+
+Aussi nouveau depuis la version 1.2 :
+
 iCare parle désormais français et 33 autres langues, sur iPhone, iPad, Apple Watch et dans le widget.
 
 • Nouveaux widgets pour l’écran d’accueil et l’écran verrouillé : voyez votre prochaine pause et démarrez-la d’un geste

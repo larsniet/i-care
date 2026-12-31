@@ -1,3 +1,7 @@
+Após dez pausas concluídas, o iCare pode agora pedir uma avaliação.
+
+Também novo desde a versão 1.2:
+
 O iCare fala agora português e mais 33 idiomas, no iPhone, iPad, Apple Watch e no widget.
 
 • Novos widgets para o ecrã principal e o ecrã bloqueado: veja a próxima pausa e inicie-a com um toque

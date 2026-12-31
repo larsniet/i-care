@@ -1,3 +1,7 @@
+Tras diez descansos completados, iCare ahora puede pedirte una valoración.
+
+También nuevo desde la versión 1.2:
+
 iCare ya habla español y otros 33 idiomas, en iPhone, iPad, Apple Watch y en el widget.
 
 • Nuevos widgets para la pantalla de inicio y la pantalla bloqueada: consulta tu próximo descanso e inícialo con un toque

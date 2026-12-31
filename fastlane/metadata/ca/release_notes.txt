@@ -1,3 +1,7 @@
+Després de deu descansos completats, iCare ara et pot demanar una valoració.
+
+També nou des de la versió 1.2:
+
 iCare ja parla català i 33 idiomes més, a l’iPhone, l’iPad, l’Apple Watch i al widget.
 
 • Nous widgets per a la pantalla d’inici i la pantalla bloquejada: consulta el pròxim descans i inicia’l amb un toc

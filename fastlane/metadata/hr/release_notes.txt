@@ -1,3 +1,7 @@
+Nakon deset dovršenih odmora iCare vas sada može zamoliti za ocjenu.
+
+Također novo od verzije 1.2:
+
 iCare sada govori hrvatski i još 33 jezika, na iPhoneu, iPadu, Apple Watchu i u widgetu.
 
 • Novi widgeti za početni i zaključani zaslon: pogledaj sljedeći odmor i započni ga jednim dodirom

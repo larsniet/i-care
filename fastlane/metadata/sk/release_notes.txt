@@ -1,3 +1,7 @@
+Po desiatich dokončených prestávkach vás teraz iCare môže požiadať o hodnotenie.
+
+Ďalšie novinky od verzie 1.2:
+
 iCare teraz hovorí po slovensky a ďalšími 33 jazykmi – na iPhone, iPade, Apple Watch aj vo widgete.
 
 • Nové widgety na plochu a zamknutú obrazovku: pozrite si ďalšiu prestávku a začnite ju klepnutím

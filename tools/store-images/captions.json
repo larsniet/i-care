@@ -1,0 +1,317 @@
+{
+  "ar": {
+    "headline": "أرح عينيك|كل 20 دقيقة",
+    "watch": "متزامن مع Apple Watch",
+    "schedule": "حدد جدولك بنفسك",
+    "lookAway": "انظر بعيدًا وارمش واشعر بالانتعاش",
+    "focus": "اربط جدولك بنمط التركيز",
+    "rest": "أرح عينيك في 20 ثانية",
+    "history": "تابع كل استراحة تأخذها"
+  },
+  "ca": {
+    "headline": "Descansa la vista|cada 20 minuts",
+    "watch": "Sincronitzat amb l’Apple Watch",
+    "schedule": "Decideix el teu propi horari",
+    "lookAway": "Mira lluny, parpelleja i sent-te millor",
+    "focus": "Vincula l’horari als modes de concentració",
+    "rest": "Descansa la vista en 20 segons",
+    "history": "Consulta cada descans que fas"
+  },
+  "cs": {
+    "headline": "Dopřejte očím odpočinek|každých 20 minut",
+    "watch": "Synchronizace s Apple Watch",
+    "schedule": "Určete si vlastní rozvrh",
+    "lookAway": "Podívejte se do dálky, mrkněte a osvěžte se",
+    "focus": "Propojte rozvrh s režimem soustředění",
+    "rest": "Dejte očím odpočinout za 20 sekund",
+    "history": "Mějte přehled o každé přestávce"
+  },
+  "da": {
+    "headline": "Hvil øjnene|hvert 20. minut",
+    "watch": "Synkroniseret med Apple Watch",
+    "schedule": "Bestem din egen tidsplan",
+    "lookAway": "Kig væk, blink, og føl dig frisk",
+    "focus": "Knyt din tidsplan til din fokusfunktion",
+    "rest": "Hvil øjnene på 20 sekunder",
+    "history": "Se hver pause, du tager"
+  },
+  "de": {
+    "headline": "Alle 20 Minuten|eine Pause für die Augen",
+    "watch": "Synchron mit der Apple Watch",
+    "schedule": "Bestimme deinen eigenen Zeitplan",
+    "lookAway": "Wegschauen, blinzeln, frisch fühlen",
+    "focus": "Verknüpfe deinen Zeitplan mit Fokus",
+    "rest": "Augenpause in 20 Sekunden",
+    "history": "Alle deine Pausen im Blick"
+  },
+  "el": {
+    "headline": "Ξεκουράστε τα μάτια σας|κάθε 20 λεπτά",
+    "watch": "Συγχρονισμός με το Apple Watch",
+    "schedule": "Ορίστε το δικό σας πρόγραμμα",
+    "lookAway": "Κοιτάξτε μακριά, ανοιγοκλείστε τα μάτια, ξεκουραστείτε",
+    "focus": "Συνδέστε το πρόγραμμα με τη συγκέντρωση",
+    "rest": "Ξεκουράστε τα μάτια σας σε 20 δευτερόλεπτα",
+    "history": "Δείτε κάθε διάλειμμα που κάνετε"
+  },
+  "en": {
+    "headline": "Rest your eyes|every 20 minutes",
+    "watch": "Synchronize with Apple Watch",
+    "schedule": "Decide your own schedule",
+    "lookAway": "Look away, blink, and feel refreshed",
+    "focus": "Link your schedule to your Focus mode",
+    "rest": "Rest your eyes in 20 seconds",
+    "history": "See every break you take"
+  },
+  "es": {
+    "headline": "Descansa la vista|cada 20 minutos",
+    "watch": "Sincronizado con el Apple Watch",
+    "schedule": "Decide tu propio horario",
+    "lookAway": "Mira a lo lejos, parpadea y siéntete mejor",
+    "focus": "Vincula tu horario a tus modos de concentración",
+    "rest": "Descansa la vista en 20 segundos",
+    "history": "Consulta cada descanso que haces"
+  },
+  "es-419": {
+    "headline": "Descansa la vista|cada 20 minutos",
+    "watch": "Sincronizado con el Apple Watch",
+    "schedule": "Decide tu propio horario",
+    "lookAway": "Mira a lo lejos, parpadea y siéntete mejor",
+    "focus": "Vincula tu horario a tus modos de Enfoque",
+    "rest": "Descansa la vista en 20 segundos",
+    "history": "Revisa cada descanso que tomas"
+  },
+  "fi": {
+    "headline": "Lepuuta silmiäsi|20 minuutin välein",
+    "watch": "Synkronoituu Apple Watchin kanssa",
+    "schedule": "Päätä oma aikataulusi",
+    "lookAway": "Katso kauas, räpyttele ja virkisty",
+    "focus": "Yhdistä aikataulu Keskity-tilaan",
+    "rest": "Lepuuta silmiäsi 20 sekuntia",
+    "history": "Näe jokainen pitämäsi tauko"
+  },
+  "fr": {
+    "headline": "Reposez vos yeux|toutes les 20 minutes",
+    "watch": "Synchronisé avec l’Apple Watch",
+    "schedule": "Choisissez votre propre programme",
+    "lookAway": "Regardez au loin, clignez, respirez",
+    "focus": "Associez vos rappels à vos modes de concentration",
+    "rest": "Reposez vos yeux en 20 secondes",
+    "history": "Retrouvez chacune de vos pauses"
+  },
+  "he": {
+    "headline": "מנוחה לעיניים|כל 20 דקות",
+    "watch": "מסונכרן עם Apple Watch",
+    "schedule": "קובעים לוח זמנים אישי",
+    "lookAway": "מביטים הרחק, ממצמצים ומתרעננים",
+    "focus": "מקשרים את לוח הזמנים למצב ריכוז",
+    "rest": "מנוחה לעיניים ב-20 שניות",
+    "history": "רואים כל הפסקה שלקחתם"
+  },
+  "hi": {
+    "headline": "हर 20 मिनट में|आँखों को आराम दें",
+    "watch": "Apple Watch के साथ सिंक",
+    "schedule": "अपना शेड्यूल ख़ुद तय करें",
+    "lookAway": "दूर देखें, पलकें झपकाएँ और तरोताज़ा महसूस करें",
+    "focus": "अपने शेड्यूल को फ़ोकस मोड से जोड़ें",
+    "rest": "20 सेकंड में आँखों को आराम दें",
+    "history": "अपना हर ब्रेक देखें"
+  },
+  "hr": {
+    "headline": "Odmori oči|svakih 20 minuta",
+    "watch": "Sinkronizirano s Apple Watchom",
+    "schedule": "Odredi vlastiti raspored",
+    "lookAway": "Pogledaj u daljinu, trepni i osvježi se",
+    "focus": "Poveži raspored s načinom fokusa",
+    "rest": "Odmori oči za 20 sekundi",
+    "history": "Pregledaj svaki svoj odmor"
+  },
+  "hu": {
+    "headline": "Pihentesd a szemed|20 percenként",
+    "watch": "Szinkronban az Apple Watchcsal",
+    "schedule": "Te döntöd el az ütemezést",
+    "lookAway": "Nézz a távolba, pislogj, és frissülj fel",
+    "focus": "Kapcsold az ütemezést a fókuszmódhoz",
+    "rest": "Pihentesd a szemed 20 másodperc alatt",
+    "history": "Lásd minden szünetedet"
+  },
+  "id": {
+    "headline": "Istirahatkan mata|setiap 20 menit",
+    "watch": "Sinkron dengan Apple Watch",
+    "schedule": "Tentukan jadwalmu sendiri",
+    "lookAway": "Lihat jauh, berkedip, dan segar kembali",
+    "focus": "Hubungkan jadwal ke mode Fokus",
+    "rest": "Istirahatkan mata dalam 20 detik",
+    "history": "Lihat setiap istirahatmu"
+  },
+  "it": {
+    "headline": "Riposa gli occhi|ogni 20 minuti",
+    "watch": "Sincronizzata con Apple Watch",
+    "schedule": "Decidi tu il programma",
+    "lookAway": "Guarda lontano, sbatti le palpebre e riparti",
+    "focus": "Collega il programma a Full immersion",
+    "rest": "Riposa gli occhi in 20 secondi",
+    "history": "Rivedi ogni pausa che fai"
+  },
+  "ja": {
+    "headline": "20分ごとに|目を休める",
+    "watch": "Apple Watchと|同期",
+    "schedule": "スケジュールは|自分で決める",
+    "lookAway": "遠くを見て、まばたき|してリフレッシュ",
+    "focus": "スケジュールを|集中モードと|連係",
+    "rest": "20秒で|目を休める",
+    "history": "すべての休憩を|ひと目で確認"
+  },
+  "ko": {
+    "headline": "20분마다|눈을 쉬게 하세요",
+    "watch": "Apple Watch와|동기화",
+    "schedule": "나만의 일정을 정하세요",
+    "lookAway": "먼 곳을 보고, 깜빡이고, 상쾌하게",
+    "focus": "일정을 집중 모드와 연결하세요",
+    "rest": "20초 만에 눈을 쉬게 하세요",
+    "history": "모든 휴식을 확인하세요"
+  },
+  "ms": {
+    "headline": "Rehatkan mata|setiap 20 minit",
+    "watch": "Segerak dengan Apple Watch",
+    "schedule": "Tentukan jadual anda sendiri",
+    "lookAway": "Pandang jauh, kelip mata dan rasa segar",
+    "focus": "Pautkan jadual pada mod Fokus",
+    "rest": "Rehatkan mata dalam 20 saat",
+    "history": "Lihat setiap rehat anda"
+  },
+  "nb": {
+    "headline": "Hvil øynene|hvert 20. minutt",
+    "watch": "Synkronisert med Apple Watch",
+    "schedule": "Bestem din egen tidsplan",
+    "lookAway": "Se bort, blunk og føl deg uthvilt",
+    "focus": "Koble tidsplanen til fokusmodusen din",
+    "rest": "Hvil øynene på 20 sekunder",
+    "history": "Se hver pause du tar"
+  },
+  "nl": {
+    "headline": "Elke 20 minuten|rust voor je ogen",
+    "watch": "Werkt samen met je Apple Watch",
+    "schedule": "Bepaal je eigen schema",
+    "lookAway": "Kijk weg, knipper en voel je weer fris",
+    "focus": "Koppel je schema aan je focusmodus",
+    "rest": "Geef je ogen rust in 20 seconden",
+    "history": "Bekijk elke pauze die je neemt"
+  },
+  "pl": {
+    "headline": "Daj oczom odpocząć|co 20 minut",
+    "watch": "Synchronizacja z Apple Watch",
+    "schedule": "Ustal własny harmonogram",
+    "lookAway": "Spójrz w dal, mrugnij i poczuj ulgę",
+    "focus": "Połącz harmonogram z trybem skupienia",
+    "rest": "Daj oczom odpocząć w 20 sekund",
+    "history": "Zobacz każdą swoją przerwę"
+  },
+  "pt-BR": {
+    "headline": "Descanse os olhos|a cada 20 minutos",
+    "watch": "Sincronizado com o Apple Watch",
+    "schedule": "Defina seus próprios horários",
+    "lookAway": "Olhe para longe, pisque e sinta-se melhor",
+    "focus": "Vincule seus horários ao modo de Foco",
+    "rest": "Descanse os olhos em 20 segundos",
+    "history": "Veja cada pausa que você faz"
+  },
+  "pt-PT": {
+    "headline": "Descanse os olhos|a cada 20 minutos",
+    "watch": "Sincronizado com o Apple Watch",
+    "schedule": "Defina o seu próprio horário",
+    "lookAway": "Olhe para longe, pisque e sinta-se melhor",
+    "focus": "Associe o seu horário aos modos de concentração",
+    "rest": "Descanse os olhos em 20 segundos",
+    "history": "Veja cada pausa que faz"
+  },
+  "ro": {
+    "headline": "Odihnește-ți ochii|la fiecare 20 de minute",
+    "watch": "Sincronizat cu Apple Watch",
+    "schedule": "Stabilește-ți propriul program",
+    "lookAway": "Privește în depărtare, clipește și relaxează-te",
+    "focus": "Leagă programul de modurile de concentrare",
+    "rest": "Odihnește-ți ochii în 20 de secunde",
+    "history": "Vezi fiecare pauză pe care o iei"
+  },
+  "ru": {
+    "headline": "Отдых для глаз|каждые 20 минут",
+    "watch": "Синхронизация с Apple Watch",
+    "schedule": "Составьте своё расписание",
+    "lookAway": "Посмотрите вдаль, моргните и отдохните",
+    "focus": "Свяжите расписание с режимом фокусирования",
+    "rest": "Отдых для глаз за 20 секунд",
+    "history": "Смотрите все свои перерывы"
+  },
+  "sk": {
+    "headline": "Doprajte očiam oddych|každých 20 minút",
+    "watch": "Synchronizácia s Apple Watch",
+    "schedule": "Určite si vlastný rozvrh",
+    "lookAway": "Pozrite sa do diaľky, žmurknite a osviežte sa",
+    "focus": "Prepojte rozvrh s režimom Môj čas",
+    "rest": "Doprajte očiam oddych za 20 sekúnd",
+    "history": "Majte prehľad o každej prestávke"
+  },
+  "sv": {
+    "headline": "Vila ögonen|var 20:e minut",
+    "watch": "Synkad med Apple Watch",
+    "schedule": "Bestäm ditt eget schema",
+    "lookAway": "Titta bort, blinka och känn dig pigg",
+    "focus": "Koppla schemat till ditt fokusläge",
+    "rest": "Vila ögonen på 20 sekunder",
+    "history": "Se varje paus du tar"
+  },
+  "th": {
+    "headline": "พักสายตา|ทุก 20 นาที",
+    "watch": "ซิงค์กับ Apple Watch",
+    "schedule": "กำหนดเวลาของคุณเอง",
+    "lookAway": "มองไกล กะพริบตา|แล้วสดชื่นขึ้น",
+    "focus": "เชื่อมตารางเวลากับโหมดโฟกัส",
+    "rest": "พักสายตาใน 20 วินาที",
+    "history": "ดูทุกครั้งที่คุณพัก"
+  },
+  "tr": {
+    "headline": "Gözlerini dinlendir|her 20 dakikada bir",
+    "watch": "Apple Watch ile eşzamanlı",
+    "schedule": "Planını kendin belirle",
+    "lookAway": "Uzağa bak, gözünü kırp ve tazelen",
+    "focus": "Planını Odak moduna bağla",
+    "rest": "Gözlerini 20 saniyede dinlendir",
+    "history": "Verdiğin her molayı gör"
+  },
+  "uk": {
+    "headline": "Відпочинок для очей|кожні 20 хвилин",
+    "watch": "Синхронізація з Apple Watch",
+    "schedule": "Визначте власний розклад",
+    "lookAway": "Гляньте вдалину, кліпніть і відпочиньте",
+    "focus": "Пов’яжіть розклад із режимом зосередження",
+    "rest": "Відпочинок для очей за 20 секунд",
+    "history": "Переглядайте кожну свою перерву"
+  },
+  "vi": {
+    "headline": "Cho mắt nghỉ ngơi|mỗi 20 phút",
+    "watch": "Đồng bộ với Apple Watch",
+    "schedule": "Tự quyết định lịch trình của bạn",
+    "lookAway": "Nhìn ra xa, chớp mắt và thư giãn",
+    "focus": "Liên kết lịch trình với chế độ Tập trung",
+    "rest": "Cho mắt nghỉ ngơi trong 20 giây",
+    "history": "Xem lại mọi lần nghỉ của bạn"
+  },
+  "zh-Hans": {
+    "headline": "每 20 分钟|让眼睛休息一下",
+    "watch": "与 Apple Watch|同步",
+    "schedule": "自己决定|提醒时间",
+    "lookAway": "望向远处，眨眨眼，|焕然一新",
+    "focus": "将提醒时间|与专注模式|关联",
+    "rest": "20 秒|让眼睛休息",
+    "history": "查看你的|每一次休息"
+  },
+  "zh-Hant": {
+    "headline": "每 20 分鐘|讓眼睛休息一下",
+    "watch": "與 Apple Watch|同步",
+    "schedule": "自己決定|提醒時間",
+    "lookAway": "望向遠處，眨眨眼，|煥然一新",
+    "focus": "將提醒時間|與專注模式|連結",
+    "rest": "20 秒|讓眼睛休息",
+    "history": "查看你的|每一次休息"
+  }
+}

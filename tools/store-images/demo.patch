@@ -1,0 +1,188 @@
+diff --git a/Shared/Models/AppState.swift b/Shared/Models/AppState.swift
+index 796c213..3aec78f 100644
+--- a/Shared/Models/AppState.swift
++++ b/Shared/Models/AppState.swift
+@@ -6,6 +6,15 @@ import WatchKit
+ import WidgetKit
+ #endif
+ 
++let demo = ProcessInfo.processInfo.environment["DEMO"] ?? "home"
++func demoAt(_ h: Int, _ m: Int) -> Date { Calendar(identifier: .gregorian).date(from: DateComponents(year: 2027, month: 1, day: 13, hour: h, minute: m))! }
++let demoRecords: [BreakRecord] = [(7,21),(7,44),(8,6),(8,28),(8,51),(9,13),(9,35)].enumerated().map { i, t in
++    BreakRecord(id: "\(i)", startedAt: demoAt(t.0, t.1), completedAt: demoAt(t.0, t.1), sourceDevice: i == 1 || i == 5 ? .watch : .iphone, completionType: i == 3 ? .skipped : .completed)
++}
++/// The same on every device, so an iPhone and a Watch in one image agree.
++let demoSecondsToBreak = 832
++let demoSecondsOfBreakLeft = 13
++
+ // MARK: - Supporting Types
+ 
+ enum NotificationAuthorizationStatus: String, Codable, Sendable {
+@@ -169,12 +178,20 @@ final class AppState: ObservableObject {
+             applyStateLocally(restored, isRemote: false)
+         }
+ 
+-        syncManager.activate()
+         Self.current = self
++        isApplyingState = true
++        hasCheckedNotificationStatus = true
++        phoneNotificationsAuthorized = true
++        notificationAuthorizationStatus = .authorized
++        var s = ReminderSettings(); s.remindersEnabled = true; s.activeHoursEnabled = demo == "schedule"; settings = s
++        hasCompletedOnboarding = !["welcome", "schedule", "focus"].contains(demo)
++        focusFilterState = FocusFilterState()
++        runtimeState = ReminderRuntimeState(nextReminderAt: Date().addingTimeInterval(Double(demoSecondsToBreak)), isPaused: demo == "paused")
++        var d = DailySummary(); d.completedBreakCount = 6; d.skippedBreakCount = 1; todaySummary = d
++        if demo == "break" { breakStartedAt = Date().addingTimeInterval(3000); pendingAction = .startBreak }
+ 
+         Task { [weak self] in
+             guard let self else { return }
+-            await self.refreshNotificationStatus()
+         }
+     }
+ 
+@@ -308,6 +325,7 @@ final class AppState: ObservableObject {
+     }
+ 
+     func refreshNotificationStatus() async {
++        if demo != "" { return }
+         let wasAllowed = hasCheckedNotificationStatus
+             ? notificationAuthorizationStatus.allowsReminders
+             : (syncManager.acceptedState?.notificationsAuthorized ?? false)
+@@ -372,6 +390,7 @@ final class AppState: ObservableObject {
+     // MARK: - Pipeline: Commit
+ 
+     private func commitAndPublish(_ mutate: (inout SyncState) -> Void) {
++        if demo != "" { return }
+         pendingSettingsCommitTask?.cancel()
+         pendingSettingsCommitTask = nil
+         var next = buildCurrentSyncState()
+diff --git a/Shared/Services/CompletionTracker.swift b/Shared/Services/CompletionTracker.swift
+index 260da0a..2bf449b 100644
+--- a/Shared/Services/CompletionTracker.swift
++++ b/Shared/Services/CompletionTracker.swift
+@@ -51,8 +51,7 @@ enum CompletionTracker {
+     }
+ 
+     static func loadTodayRecords() -> [BreakRecord] {
+-        let calendar = Calendar.current
+-        return loadRecords().filter { calendar.isDateInToday($0.completedAt) }
++        return demoRecords
+     }
+ 
+     static func mergeTodayRecords(_ incoming: [BreakRecord]) -> DailySummary {
+diff --git a/iCare/Features/Countdown/CountdownView.swift b/iCare/Features/Countdown/CountdownView.swift
+index db0c83d..3b2776b 100644
+--- a/iCare/Features/Countdown/CountdownView.swift
++++ b/iCare/Features/Countdown/CountdownView.swift
+@@ -25,7 +25,7 @@ struct CountdownView: View {
+                 completedContent
+             } else if let endDate {
+                 TimelineView(.periodic(from: .distantPast, by: 1)) { context in
+-                    let remaining = max(0, Int(endDate.timeIntervalSince(context.date)))
++                    let remaining = demoSecondsOfBreakLeft + 0 * Int(endDate.timeIntervalSince(context.date))
+                     let progress = 1.0 - (Double(remaining) / Double(max(1, duration)))
+ 
+                     countdownContent(remaining: remaining, progress: progress)
+diff --git a/iCare/Features/History/HistoryView.swift b/iCare/Features/History/HistoryView.swift
+index c2aa9b9..3510f95 100644
+--- a/iCare/Features/History/HistoryView.swift
++++ b/iCare/Features/History/HistoryView.swift
+@@ -183,7 +183,7 @@ struct HistoryView: View {
+     // MARK: - Helpers
+ 
+     private var todayDateString: String {
+-        Date().formatted(.dateTime.month(.abbreviated).day())
++        demoAt(9, 41).formatted(.dateTime.month(.abbreviated).day())
+     }
+ 
+     private func recordTimeString(_ date: Date) -> String {
+diff --git a/iCare/Features/Home/HomeActiveContent.swift b/iCare/Features/Home/HomeActiveContent.swift
+index 57809c2..d53aea9 100644
+--- a/iCare/Features/Home/HomeActiveContent.swift
++++ b/iCare/Features/Home/HomeActiveContent.swift
+@@ -115,20 +115,18 @@ struct HomeActiveRing: View {
+     private func nextBreakLabel(at date: Date) -> String {
+         guard let next = appState.runtimeState.nextReminderAt else { return String(localized: "Scheduling...") }
+         if next.timeIntervalSince(date) <= 0 { return String(localized: "Waiting for your input") }
+-        let time = next.formatted(date: .omitted, time: .shortened)
++        let time = demoAt(9, 55).formatted(date: .omitted, time: .shortened)
+         return String(localized: "Next break at \(time)", comment: "A time")
+     }
+ 
+     private func secondsRemaining(at date: Date) -> Int {
+-        guard let next = appState.runtimeState.nextReminderAt else { return 0 }
+-        return max(0, Int(next.timeIntervalSince(date)))
++        return demoSecondsToBreak
+     }
+ 
+     private func intervalProgress(at date: Date) -> Double {
+-        guard let next = appState.runtimeState.nextReminderAt else { return 0 }
+         let totalInterval = Double(appState.effectiveIntervalMinutes * 60)
+         guard totalInterval > 0 else { return 0 }
+-        let remaining = next.timeIntervalSince(date)
++        let remaining = Double(demoSecondsToBreak)
+         if remaining <= 0 { return 1 }
+         return 1.0 - (remaining / totalInterval)
+     }
+diff --git a/iCare/Features/Home/HomeView.swift b/iCare/Features/Home/HomeView.swift
+index 094b716..5626813 100644
+--- a/iCare/Features/Home/HomeView.swift
++++ b/iCare/Features/Home/HomeView.swift
+@@ -5,7 +5,7 @@ struct HomeView: View {
+     @EnvironmentObject private var appState: AppState
+     @Environment(\.requestReview) private var requestReview
+     @Environment(\.scenePhase) private var scenePhase
+-    @State private var selectedTab = 0
++    @State private var selectedTab = ["history": 1, "settings": 2][demo] ?? 0
+     @State private var showCountdown = false
+     @State private var bottomStackHeight: CGFloat = 180
+     @State private var layout = PaneLayout()
+diff --git a/iCare/Features/Onboarding/OnboardingFlow.swift b/iCare/Features/Onboarding/OnboardingFlow.swift
+index 1d1c3b1..6ccce77 100644
+--- a/iCare/Features/Onboarding/OnboardingFlow.swift
++++ b/iCare/Features/Onboarding/OnboardingFlow.swift
+@@ -2,7 +2,7 @@ import SwiftUI
+ 
+ struct OnboardingFlow: View {
+     @EnvironmentObject private var appState: AppState
+-    @State private var currentStep = 0
++    @State private var currentStep = ["schedule": 1, "focus": 2][demo] ?? 0
+     @State private var goingForward = true
+     @GestureState private var dragOffset: CGFloat = 0
+     @State private var layout = PaneLayout()
+diff --git a/iCareWatch/Features/Countdown/WatchCountdownView.swift b/iCareWatch/Features/Countdown/WatchCountdownView.swift
+index 4f34573..ad93867 100644
+--- a/iCareWatch/Features/Countdown/WatchCountdownView.swift
++++ b/iCareWatch/Features/Countdown/WatchCountdownView.swift
+@@ -18,7 +18,7 @@ struct WatchCountdownView: View {
+ 
+             if let endDate {
+                 TimelineView(.periodic(from: .distantPast, by: 1)) { context in
+-                    let remaining = max(0, Int(endDate.timeIntervalSince(context.date)))
++                    let remaining = demoSecondsOfBreakLeft + 0 * Int(endDate.timeIntervalSince(context.date))
+                     let progress = isComplete ? 1.0 : 1.0 - (Double(remaining) / Double(max(1, duration)))
+ 
+                     VStack(spacing: ICareSpacing.md) {
+diff --git a/iCareWatch/Features/Home/WatchHomeView.swift b/iCareWatch/Features/Home/WatchHomeView.swift
+index 0d1d8ec..5c0c129 100644
+--- a/iCareWatch/Features/Home/WatchHomeView.swift
++++ b/iCareWatch/Features/Home/WatchHomeView.swift
+@@ -406,15 +406,13 @@ struct WatchHomeView: View {
+     }
+ 
+     private func secondsRemaining(at date: Date) -> Int {
+-        guard let next = appState.runtimeState.nextReminderAt else { return 0 }
+-        return max(0, Int(next.timeIntervalSince(date)))
++        return demoSecondsToBreak
+     }
+ 
+     private func intervalProgress(at date: Date) -> Double {
+-        guard let next = appState.runtimeState.nextReminderAt else { return 0 }
+         let totalInterval = Double(appState.effectiveIntervalMinutes * 60)
+         guard totalInterval > 0 else { return 0 }
+-        let remaining = next.timeIntervalSince(date)
++        let remaining = Double(demoSecondsToBreak)
+         if remaining <= 0 { return 1 }
+         return 1.0 - (remaining / totalInterval)
+     }

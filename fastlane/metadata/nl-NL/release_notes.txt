@@ -1,3 +1,7 @@
+Na tien voltooide pauzes kan iCare je nu om een beoordeling vragen.
+
+Ook nieuw sinds versie 1.2:
+
 iCare spreekt nu ook Nederlands en nog 33 talen, op iPhone, iPad, Apple Watch en in de widget.
 
 • Nieuwe widgets voor je beginscherm en toegangsscherm: zie je volgende pauze en start die met één tik

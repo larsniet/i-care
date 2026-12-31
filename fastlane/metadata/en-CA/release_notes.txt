@@ -1,3 +1,7 @@
+After ten finished breaks, iCare may now ask you for a rating.
+
+Also new since version 1.2:
+
 iCare now speaks 34 more languages, on iPhone, iPad, Apple Watch and in the widget.
 
 • New widgets for your Home Screen and Lock Screen: see your next break and start it with a tap
